@@ -3,12 +3,16 @@ require __DIR__ . '/../../includes/config.php';
 // 48 chars. 'Company' is in the query set this page is aimed at; CRM keeps
 // its place in the description and in the H2 below.
 $page['title']       = 'Custom ERP Development Company India | Dashandots';
-$page['description'] = 'Custom ERP and CRM development for Indian SMEs. Plan modules, Tally integrations, data migration and a phased rollout with Dashandots.';
+$page['description'] = 'Custom ERP development in India for SMEs and manufacturers: plan modules, Tally integration, data migration and a phased rollout.';
 $page['keywords']    = 'custom ERP development India, ERP software development company, enterprise resource planning India, ERP for SME India, CRM development India';
 $page['canonical']   = SITE_URL . '/services/erp-development/';
 $page['og_title']    = 'Custom ERP & CRM Development | ' . SITE_NAME;
 $page['og_desc']     = 'Custom ERP & CRM to automate workflows, centralise data, and gain complete visibility across finance, inventory, HR, sales, and support.';
 $page['active_nav']  = 'services';
+$faqs = require __DIR__ . '/../../includes/service-faqs.php';
+$faqs = $faqs['erp-development'] ?? [];
+$faqSchema = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(static fn(array $faq): array => ['@type' => 'Question', 'name' => $faq['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq['a']]], $faqs)];
+$page['jsonld'][] = '<script type="application/ld+json">' . json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . '</script>';
 
 require_once __DIR__ . '/../../includes/service-schema.php';
 $serviceSchema = service_schema([
@@ -194,6 +198,7 @@ $page['jsonld'][] = breadcrumb_schema_jsonld(breadcrumb_schema([
     </div>
 
   </div>
+<?php include __DIR__ . '/../../includes/render-service-faqs.php'; ?>
 </main>
 
 <?php include __DIR__ . '/../../includes/footer.php'; ?>

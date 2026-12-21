@@ -18,8 +18,8 @@ $portfolios = $portfoliosStmt->fetchAll();
 // Homepage-specific SEO: override title and description for maximum keyword coverage.
 // The description is set here rather than inherited from config.php, whose
 // default runs to 176 chars and truncates in search results.
-$page['title'] = 'Custom ERP & CRM Software Developer in India | Dashandots';
-$page['description'] = 'Dashandots builds custom ERP, CRM, dashboards and mobile apps for Indian SMEs in Gurugram and Delhi NCR. You own the software.';
+$page['title'] = 'Best Custom Software Developer in India | Dashandots';
+$page['description'] = 'Dashandots offers custom Web Apps, Mobile App Development, Software Development, Web Design, AI and IoT for growing business in India and beyond';
 $page['preload_images'] = ['/assets/img/hero-corporate-bg.webp'];
 $heroTitle = trim($settings['hero_title'] ?? '');
 $heroDescription = trim($settings['hero_description'] ?? '');
@@ -27,7 +27,7 @@ if ($heroTitle === '') {
   $heroTitle = 'Custom ERP software for your operations. Custom CRM software for your sales team. Custom dashboards for your data.';
 }
 if ($heroDescription === '') {
-  $heroDescription = 'Dashandots builds custom ERP, CRM, dashboards, portals and mobile apps for growing Indian businesses in Gurugram and Delhi NCR: scoped around how you actually work, owned by you, supported after launch.';
+  $heroDescription = 'Dashandots offers custom ERP, CRM, dashboards, portals, Mobile App Development, Software Development, Web Design, AI, IoT, for growing business in India and beyond: scoped around how you actually work, owned by you, supported after launch.';
 }
 ?>
 <!DOCTYPE html>
@@ -108,156 +108,42 @@ if ($heroDescription === '') {
       <div class="container">
         <div class="hero-grid">
           <div class="hero-content reveal visible">
-            <div class="hero-tag"><span aria-hidden="true"></span>ERP · CRM · Dashboards · Mobile Apps
+            <div class="hero-tag"><span aria-hidden="true"></span>Custom business software, built around your work
             </div>
             <?php
-              // One sentence per line. If every sentence starts with the same word (e.g. "Your"), that word is
-              // rendered once, in the accent colour, beside the stacked lines. Trailing full stop is accent too
-              // (same treatment as the /portfolio display heading).
-              $heroLines = preg_split('/(?<=[.!?])\s+/u', $heroTitle) ?: [$heroTitle];
-              $heroLead = '';
-              if (count($heroLines) > 1) {
-                $firstWords = array_map(static fn(string $l): string => preg_split('/\s+/u', trim($l), 2)[0] ?? '', $heroLines);
-                if (count(array_unique(array_map('mb_strtolower', $firstWords))) === 1 && $firstWords[0] !== '') {
-                  $heroLead = $firstWords[0];
-                  $heroLines = array_map(static fn(string $l): string => trim(preg_replace('/^\S+\s*/u', '', trim($l))), $heroLines);
-                }
+
+            $heroLines = preg_split('/(?<=[.!?])\s+/u', $heroTitle) ?: [$heroTitle];
+            $heroLead = '';
+            if (count($heroLines) > 1) {
+              $firstWords = array_map(static fn(string $l): string => preg_split('/\s+/u', trim($l), 2)[0] ?? '', $heroLines);
+              if (count(array_unique(array_map('mb_strtolower', $firstWords))) === 1 && $firstWords[0] !== '') {
+                $heroLead = $firstWords[0];
+                $heroLines = array_map(static fn(string $l): string => trim(preg_replace('/^\S+\s*/u', '', trim($l))), $heroLines);
               }
-              $heroLast = count($heroLines) - 1;
+            }
+            $heroLast = count($heroLines) - 1;
             ?>
-            <h1 id="hero-heading" class="hero-h1<?= $heroLead !== '' ? ' hero-h1--lead' : '' ?>"><?php if ($heroLead !== ''): ?><span class="hero-lead"><?= htmlspecialchars($heroLead) ?></span><?php endif; ?><span class="hero-lines"><?php
-              foreach ($heroLines as $i => $line):
-                $dot = ($i === $heroLast && substr($line, -1) === '.') ? '<em>.</em>' : '';
-                $text = $dot !== '' ? substr($line, 0, -1) : $line;
-              ?><span class="hero-line" data-lead="<?= htmlspecialchars($heroLead) ?>"><?php echo htmlspecialchars($text) . $dot; ?></span><?php endforeach; ?></span></h1>
+            <h1 id="hero-heading" class="hero-h1<?= $heroLead !== '' ? ' hero-h1--lead' : '' ?>">
+              <?php if ($heroLead !== ''): ?><span
+                  class="hero-lead"><?= htmlspecialchars($heroLead) ?></span><?php endif; ?><span class="hero-lines"><?php
+                      foreach ($heroLines as $i => $line):
+                        $dot = ($i === $heroLast && substr($line, -1) === '.') ? '<em>.</em>' : '';
+                        $text = $dot !== '' ? substr($line, 0, -1) : $line;
+                        ?><span class="hero-line"
+                    data-lead="<?= htmlspecialchars($heroLead) ?>"><?php echo htmlspecialchars($text) . $dot; ?></span><?php endforeach; ?></span>
+            </h1>
             <p class="hero-desc"><?php echo htmlspecialchars($heroDescription); ?></p>
-            <p class="hero-desc"><strong>Custom ERP development in India:</strong> Dashandots builds enterprise resource planning software that connects inventory, procurement, sales, finance and approvals. We plan the modules, integrations and data migration around your workflows. Explore our <a href="<?= BASE_PATH ?>/services/erp-development/">ERP development service</a> for scope, delivery and ownership details.</p>
+
             <div class="hero-ctas">
-              <a href="#ai-brief" class="btn btn-primary" data-track="cta" data-cta-location="hero">Get Your Project Brief</a>
+              <a href="#ai-brief" class="btn btn-primary" data-track="cta" data-cta-location="hero">Discuss Your
+                Project</a>
+
               <a href="#portfolio" class="btn btn-outline" data-track="cta" data-cta-location="hero">See Our Work</a>
             </div>
           </div>
           <!-- Pure CSS/SVG animated diagram: replaces broken THREE.js -->
           <div class="hero-diagram reveal reveal-delay-2 visible" aria-hidden="true">
             <svg viewBox="0 0 400 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-              <defs>
-                <style>
-                  .orbit-line {
-                    stroke: #E0DED8;
-                    stroke-width: 1;
-                    fill: none;
-                    stroke-dasharray: 4 4;
-                    animation: dash 2s linear infinite
-                  }
-
-                  @keyframes dash {
-                    to {
-                      stroke-dashoffset: -20
-                    }
-                  }
-
-                  .node-pill {
-                    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .08))
-                  }
-
-                  .center-bg {
-                    fill: #FEF2F4;
-                    animation: cpulse 3s ease-in-out infinite
-                  }
-
-                  @keyframes cpulse {
-
-                    0%,
-                    100% {
-                      r: 52
-                    }
-
-                    50% {
-                      r: 56
-                    }
-                  }
-
-                  .n1 {
-                    animation: fn1 5s ease-in-out infinite
-                  }
-
-                  .n2 {
-                    animation: fn2 5s ease-in-out infinite .5s
-                  }
-
-                  .n3 {
-                    animation: fn3 5s ease-in-out infinite 1s
-                  }
-
-                  .n4 {
-                    animation: fn4 5s ease-in-out infinite 1.5s
-                  }
-
-                  .n5 {
-                    animation: fn5 5s ease-in-out infinite 2s
-                  }
-
-                  @keyframes fn1 {
-
-                    0%,
-                    100% {
-                      transform: translate(0, 0)
-                    }
-
-                    50% {
-                      transform: translate(-4px, -8px)
-                    }
-                  }
-
-                  @keyframes fn2 {
-
-                    0%,
-                    100% {
-                      transform: translate(0, 0)
-                    }
-
-                    50% {
-                      transform: translate(4px, -6px)
-                    }
-                  }
-
-                  @keyframes fn3 {
-
-                    0%,
-                    100% {
-                      transform: translate(0, 0)
-                    }
-
-                    50% {
-                      transform: translate(-5px, 6px)
-                    }
-                  }
-
-                  @keyframes fn4 {
-
-                    0%,
-                    100% {
-                      transform: translate(0, 0)
-                    }
-
-                    50% {
-                      transform: translate(5px, 7px)
-                    }
-                  }
-
-                  @keyframes fn5 {
-
-                    0%,
-                    100% {
-                      transform: translate(0, 0)
-                    }
-
-                    50% {
-                      transform: translate(0px, -9px)
-                    }
-                  }
-                </style>
-              </defs>
               <!-- connecting lines -->
               <line class="orbit-line" x1="200" y1="190" x2="80" y2="90" />
               <line class="orbit-line" x1="200" y1="190" x2="330" y2="80" />
@@ -305,44 +191,28 @@ if ($heroDescription === '') {
 
     <!-- ═══════════════════════════════ TRUST BAR ═══════════════════════════════ -->
     <?php
-      $trustItems = [
-        'ERP · CRM · TMS · HMS · Dashboards',
-        'You own the code and data',
-        'Founder-led scoping',
-        'India-based, serving globally',
-        'Support after launch',
-      ];
+    $trustItems = [
+      'ERP · CRM · TMS · HMS · Dashboards',
+      'You own the code and data',
+      'Founder-led scoping',
+      'India-based, serving globally',
+      'Support after launch',
+    ];
     ?>
     <div class="trust-bar" role="region" aria-label="Company highlights">
       <div class="container">
         <div class="trust-inner">
-          <!-- Second copy is for the CSS marquee loop on mobile only (hidden from AT and on desktop). -->
           <div class="trust-track">
-            <?php foreach ([false, true] as $dup): ?>
-              <div class="trust-set"<?= $dup ? ' aria-hidden="true"' : '' ?>>
+              <div class="trust-set">
                 <?php foreach ($trustItems as $item): ?>
-                  <span class="trust-item"><span class="trust-dot" aria-hidden="true"></span><?= htmlspecialchars($item) ?></span>
+                  <span class="trust-item"><span class="trust-dot"
+                      aria-hidden="true"></span><?= htmlspecialchars($item) ?></span>
                 <?php endforeach; ?>
               </div>
-            <?php endforeach; ?>
           </div>
         </div>
       </div>
     </div>
-
-    <section class="estimate-jump" aria-labelledby="estimate-jump-heading">
-      <div class="container">
-        <div class="estimate-jump-inner reveal">
-          <div>
-            <p class="section-label">Not ready to call?</p>
-            <h2 id="estimate-jump-heading">See what your project actually needs.</h2>
-            <p>Not sure about the scope? Pick your project type, scale, features, and integrations; our AI scoping
-              tool drafts a structured project brief with timeline in under two minutes. No calls, no commitments.</p>
-          </div>
-          <a href="#ai-brief" class="btn btn-primary" data-track="cta" data-cta-location="estimate-jump">Start the 2-minute brief</a>
-        </div>
-      </div>
-    </section>
 
     <!-- ═══════════════════════════════ ABOUT ═══════════════════════════════ -->
     <section id="about" aria-labelledby="about-heading">
@@ -355,7 +225,7 @@ if ($heroDescription === '') {
               <?php echo nl2br(htmlspecialchars($settings['about_us_text'] ?? 'Dashandots Technology is an end-to-end software development and technology consulting company based in India.')); ?>
             </p>
             <?php // Project/client counts used to sit here. They were not substantiated anywhere,
-                  // so they are gone. These four are terms we can show in writing. ?>
+            // so they are gone. These four are terms we can show in writing. ?>
             <div class="about-cards">
               <div class="about-card">
                 <h3>Confidentiality</h3>
@@ -449,15 +319,14 @@ if ($heroDescription === '') {
       <div class="container">
         <div class="reveal">
           <p class="section-label">Services</p>
-          <h2 id="services-heading" class="section-title">Build the custom ERP or CRM your operations actually need.
+          <h2 id="services-heading" class="section-title">Build the digital products and systems your business actually needs.
           </h2>
-          <p class="section-sub">Custom ERP development in India can bring finance, inventory, procurement, HR, sales,
-            approvals, dashboards, and integrations into one owned system. Start with the platform you need most:
-            ERP, CRM, portal, dashboard, mobile app, HMS, TMS, or PMS. We scope it around the way your team already
-            works.</p>
+          <p class="section-sub">From customer-facing apps and commerce to ERP, CRM, analytics, and connected products,
+            we build software around the way your team already works—so the result is useful on day one and owned by you.</p>
         </div>
         <div class="services-grid">
-          <article class="service-card reveal">
+          <article class="service-card service-card--featured reveal">
+            <div class="service-card__content">
             <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg"
                 fill="none" stroke="#C8293E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="9" />
@@ -465,17 +334,20 @@ if ($heroDescription === '') {
                 <path d="M2 11 H20 M2.5 7 H19.5 M2.5 15 H19.5" />
               </svg></div>
             <h3>Custom Web &amp; Mobile Apps</h3>
-            <p class="service-tag">React · Laravel · Node.js · Flutter · React Native</p>
+            <p class="service-tag">Products that fit your day-to-day work</p>
             <p>Custom web and mobile apps built around your operations: from internal dashboards and approval flows
               to customer-facing portals and field apps.</p>
-            <ul class="service-list" aria-label="Includes">
-              <li>Responsive web apps &amp; portals</li>
-              <li>Native‑like mobile apps (Flutter, React Native)</li>
-              <li>PWAs and admin consoles</li>
-            </ul>
-            <a href="<?= BASE_PATH ?>/services/web-mobile-apps/" class="service-learn-more">Explore custom web &amp; mobile app development &#x2192;</a>
+            <p class="service-includes">Includes dashboards, portals, field apps, and mobile products.</p>
+            <a href="<?= BASE_PATH ?>/services/web-mobile-apps/" class="service-learn-more">Explore custom web &amp;
+              mobile app development &#x2192;</a>
+            </div>
+            <div class="service-visual service-visual--workflow" aria-hidden="true">
+              <span class="service-visual__label">Your workflow</span>
+              <div class="service-visual__flow"><span>Plan</span><i></i><span>Build</span><i></i><span>Launch</span></div>
+              <div class="service-visual__screen"><b></b><b></b><b></b></div>
+            </div>
           </article>
-          <article class="service-card reveal reveal-delay-1">
+          <article class="service-card service-card--system reveal reveal-delay-1">
             <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg"
                 fill="none" stroke="#C8293E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="13" width="4" height="7" rx="1" />
@@ -484,18 +356,14 @@ if ($heroDescription === '') {
                 <path d="M2 21 H20" />
               </svg></div>
             <h3>ERP, CRM &amp; Business Automation</h3>
-            <p class="service-tag">Custom ERP/CRM platforms tailored to your scale</p>
+            <p class="service-tag">One operational system for a growing team</p>
             <p>Centralise data, standardise workflows, and gain visibility across finance, inventory, HR, sales, and
               support.</p>
-            <ul class="service-list" aria-label="Includes">
-              <li>Custom ERP &amp; CRM implementations</li>
-              <li>Workflow automation &amp; approvals</li>
-              <li>Integrations with Tally &amp; third‑party tools</li>
-              <li><a href="<?= BASE_PATH ?>/services/manufacturing-erp/" class="u-accent-link">Manufacturing ERP (BOM &amp; Shop Floor) &rsaquo;</a></li>
-            </ul>
-            <a href="<?= BASE_PATH ?>/services/erp-development/" class="service-learn-more">Explore ERP &amp; CRM development &#x2192;</a>
+            <p class="service-includes">Includes ERP, CRM, approvals, automation, and integrations.</p>
+            <a href="<?= BASE_PATH ?>/services/erp-development/" class="service-learn-more">Explore ERP &amp; CRM
+              development &#x2192;</a>
           </article>
-          <article class="service-card reveal reveal-delay-2">
+          <article class="service-card service-card--commerce reveal reveal-delay-2">
             <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg"
                 fill="none" stroke="#C8293E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M1 2 H4 L6.5 13 H17 L19 6 H6" />
@@ -503,17 +371,14 @@ if ($heroDescription === '') {
                 <circle cx="15.5" cy="17" r="1.8" />
               </svg></div>
             <h3>E‑commerce &amp; Portals</h3>
-            <p class="service-tag">Conversion‑ready stores and portals for B2B/B2C</p>
+            <p class="service-tag">A smoother buying journey for customers and partners</p>
             <p>Modern buying experiences with unified inventory, payments, and fulfilment for your customers and
               partners.</p>
-            <ul class="service-list" aria-label="Includes">
-              <li>B2B/B2C commerce &amp; marketplaces</li>
-              <li>Customer, vendor &amp; employee portals</li>
-              <li>Secure payments &amp; order tracking</li>
-            </ul>
-            <a href="<?= BASE_PATH ?>/services/ecommerce/" class="service-learn-more">Explore e&#8209;commerce &amp; portal development &#x2192;</a>
+            <p class="service-includes">Includes commerce, marketplaces, portals, payments, and tracking.</p>
+            <a href="<?= BASE_PATH ?>/services/ecommerce/" class="service-learn-more">Explore e&#8209;commerce &amp;
+              portal development &#x2192;</a>
           </article>
-          <article class="service-card reveal">
+          <article class="service-card service-card--compact reveal">
             <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg"
                 fill="none" stroke="#C8293E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="5" width="18" height="16" rx="1.5" />
@@ -524,17 +389,14 @@ if ($heroDescription === '') {
                 <rect x="12" y="14" width="3.5" height="5" rx="1" />
               </svg></div>
             <h3>Industry-Specific Management Systems</h3>
-            <p class="service-tag">HMS · Hotel PMS · TMS · Finance &amp; Accounting</p>
+            <p class="service-tag">The workflows your industry depends on</p>
             <p>Configurable platforms for healthcare, hospitality, logistics, finance, and more: built around how your
               industry actually works.</p>
-            <ul class="service-list" aria-label="Includes">
-              <li>Hospital &amp; clinic management (HMS)</li>
-              <li>Hotel &amp; property management (PMS)</li>
-              <li>Transport management systems (TMS)</li>
-            </ul>
-            <a href="<?= BASE_PATH ?>/services/industry-systems/" class="service-learn-more">Explore industry-specific systems &#x2192;</a>
+            <p class="service-includes">Includes hospital, hotel, transport, and finance workflows.</p>
+            <a href="<?= BASE_PATH ?>/services/industry-systems/" class="service-learn-more">Explore industry-specific
+              systems &#x2192;</a>
           </article>
-          <article class="service-card reveal reveal-delay-1">
+          <article class="service-card service-card--compact reveal reveal-delay-1">
             <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg"
                 fill="none" stroke="#C8293E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="4" y="4" width="14" height="14" rx="3" />
@@ -544,17 +406,14 @@ if ($heroDescription === '') {
                 <path d="M4 8 H1 M4 14 H1 M18 8 H21 M18 14 H21 M8 4 V1 M14 4 V1" />
               </svg></div>
             <h3>Data, Analytics &amp; AI</h3>
-            <p class="service-tag">Dashboards · Forecasting · AI‑assisted workflows</p>
+            <p class="service-tag">Clear decisions from the data you already have</p>
             <p>Turn your data into decisions with tailored dashboards, predictive models, and intelligent automation
               built into your systems.</p>
-            <ul class="service-list" aria-label="Includes">
-              <li>Operational analytics &amp; reporting</li>
-              <li>Forecasting &amp; anomaly detection</li>
-              <li>AI‑powered tools &amp; assistants</li>
-            </ul>
-            <a href="<?= BASE_PATH ?>/services/data-analytics/" class="service-learn-more">Explore data, analytics &amp; AI services &#x2192;</a>
+            <p class="service-includes">Includes reporting, forecasting, anomaly detection, and AI assistance.</p>
+            <a href="<?= BASE_PATH ?>/services/data-analytics/" class="service-learn-more">Explore data, analytics &amp;
+              AI services &#x2192;</a>
           </article>
-          <article class="service-card reveal reveal-delay-2">
+          <article class="service-card service-card--compact reveal reveal-delay-2">
             <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg"
                 fill="none" stroke="#C8293E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="5" y="2" width="12" height="10" rx="2" />
@@ -565,16 +424,35 @@ if ($heroDescription === '') {
                 <path d="M11 18 V21" />
               </svg></div>
             <h3>IoT &amp; Embedded Software</h3>
-            <p class="service-tag">MATLAB · LabVIEW · Keil · Arduino · Device‑cloud</p>
+            <p class="service-tag">Connected devices, reliable data, practical control</p>
             <p>Connect devices, sensors, and backend systems with reliable firmware and IoT dashboards that scale with
               your operations.</p>
-            <ul class="service-list" aria-label="Includes">
-              <li>Embedded firmware &amp; control systems</li>
-              <li>IoT data platforms &amp; dashboards</li>
-              <li>Integrations into ERP &amp; field apps</li>
-            </ul>
-            <a href="<?= BASE_PATH ?>/services/iot-embedded/" class="service-learn-more">Explore IoT &amp; embedded development &#x2192;</a>
+            <p class="service-includes">Includes firmware, IoT platforms, dashboards, and system integrations.</p>
+            <a href="<?= BASE_PATH ?>/services/iot-embedded/" class="service-learn-more">Explore IoT &amp; embedded
+              development &#x2192;</a>
           </article>
+        </div>
+        <div class="craftsmanship-proof reveal">
+          <div class="craftsmanship-proof__intro">
+            <p class="section-label">The work behind the work</p>
+            <h3>Thoughtful systems, down to the last interaction.</h3>
+            <p>We make the invisible details visible: clear hierarchy, useful states, and workflows that feel natural to the people using them.</p>
+            <a href="#portfolio" class="service-learn-more">See shipped work &#x2192;</a>
+          </div>
+          <div class="craftsmanship-proof__artifacts" aria-label="Examples of our product craftsmanship">
+            <div class="craft-artifact">
+              <div class="craft-artifact__window"><i></i><i></i><i></i></div>
+              <div class="craft-artifact__chart"><b></b><b></b><b></b><b></b></div>
+              <strong>Decisions at a glance</strong>
+              <span>Dashboards with a clear next action</span>
+            </div>
+            <div class="craft-artifact craft-artifact--offset">
+              <div class="craft-artifact__window"><i></i><i></i><i></i></div>
+              <div class="craft-artifact__rows"><b></b><b></b><b></b></div>
+              <strong>Workflows that move</strong>
+              <span>States, approvals, and handoffs in one place</span>
+            </div>
+          </div>
         </div>
         <div class="how-we-work reveal">
           <h3 class="hww-title">How we work</h3>
@@ -631,7 +509,8 @@ if ($heroDescription === '') {
             </div>
             <div class="ind-tags"><span class="ind-tag">Production planning</span><span class="ind-tag">Quality
                 control</span><span class="ind-tag">Asset management</span></div>
-            <a href="<?= BASE_PATH ?>/services/manufacturing-erp/" class="service-learn-more u-learn-more-gap">Explore Manufacturing ERP &#x2192;</a>
+            <a href="<?= BASE_PATH ?>/services/manufacturing-erp/" class="service-learn-more u-learn-more-gap">Explore
+              Manufacturing ERP &#x2192;</a>
           </article>
           <article class="industry-card reveal reveal-delay-1">
             <div class="ind-icon" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"
@@ -774,7 +653,8 @@ if ($heroDescription === '') {
             <p class="sub">Projects, procurement, sites</p>
             <div class="challenge-box">
               <div class="label">Challenge</div>
-              <p>Tracking project costs, material procurement, and site progress across scattered spreadsheets and calls.</p>
+              <p>Tracking project costs, material procurement, and site progress across scattered spreadsheets and
+                calls.</p>
               <div class="label label-outcome">Outcome</div>
               <p>One dashboard for BOQs, vendor payments, site updates, and project margins.</p>
             </div>
@@ -797,26 +677,34 @@ if ($heroDescription === '') {
           <div class="portfolio-filters" role="group" aria-label="Filter portfolio by industry">
             <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
             <?php foreach (PORTFOLIO_HOME_INDUSTRIES as $homeIndustry): ?>
-              <button type="button" class="filter-btn" data-filter="<?php echo htmlspecialchars($homeIndustry); ?>" aria-pressed="false"><?php echo htmlspecialchars(portfolio_industry_label($homeIndustry)); ?></button>
+              <button type="button" class="filter-btn" data-filter="<?php echo htmlspecialchars($homeIndustry); ?>"
+                aria-pressed="false"><?php echo htmlspecialchars(portfolio_industry_label($homeIndustry)); ?></button>
             <?php endforeach; ?>
-            <a class="filter-btn filter-btn--link" href="<?php echo htmlspecialchars(portfolio_url()); ?>">More filters &rarr;</a>
+            <a class="filter-btn filter-btn--link" href="<?php echo htmlspecialchars(portfolio_url()); ?>">More filters
+              &rarr;</a>
           </div>
         </div>
         <?php
-          // One stylesheet rule per tile instead of a style attribute on every card
-          // (SEO audit: "Remove Inline Styles"). The colour is data, so it cannot
-          // live in a static class, but it does not need to be an inline attribute.
-          $tileColors = [];
-          foreach (($portfolios ?? []) as $p) {
-              $slug = (string)($p['slug'] ?? '');
-              if ($slug === '') { continue; }
-              $tileColors[$slug] = portfolio_tile_color($p);
+        // One stylesheet rule per tile instead of a style attribute on every card
+        // (SEO audit: "Remove Inline Styles"). The colour is data, so it cannot
+        // live in a static class, but it does not need to be an inline attribute.
+        $tileColors = [];
+        foreach (($portfolios ?? []) as $p) {
+          $slug = (string) ($p['slug'] ?? '');
+          if ($slug === '') {
+            continue;
           }
+          $tileColors[$slug] = portfolio_tile_color($p);
+        }
         ?>
         <?php if ($tileColors !== []): ?>
           <style>
             <?php foreach ($tileColors as $slug => $color): ?>
-            .portfolio-card[data-tile="<?= htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') ?>"]{--c:<?= htmlspecialchars($color, ENT_QUOTES, 'UTF-8') ?>}
+              .portfolio-card[data-tile="<?= htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') ?>"] {
+                --c:
+                  <?= htmlspecialchars($color, ENT_QUOTES, 'UTF-8') ?>
+              }
+
             <?php endforeach; ?>
           </style>
         <?php endif; ?>
@@ -825,14 +713,14 @@ if ($heroDescription === '') {
             <?php foreach ($portfolios as $index => $portfolio): ?>
               <?php
               $delayClass = $index > 0 ? 'reveal-delay-' . min($index % 3, 3) : '';
-              $badge = trim((string)($portfolio['badge'] ?? '')) !== '' ? $portfolio['badge'] : strtoupper($portfolio['slug']);
+              $badge = trim((string) ($portfolio['badge'] ?? '')) !== '' ? $portfolio['badge'] : strtoupper($portfolio['slug']);
               $category = $portfolio['category'] ?? $portfolio['slug'];
               $cardLink = portfolio_card_link($portfolio);
               ?>
               <article class="portfolio-card reveal <?php echo $delayClass; ?>"
                 data-type="<?php echo htmlspecialchars($category); ?>"
                 data-industry="<?php echo htmlspecialchars($portfolio['industry'] ?? ''); ?>"
-                data-tile="<?php echo htmlspecialchars($portfolio['slug'] ?? ''); ?>"<?php echo $index >= PORTFOLIO_HOME_MAX ? ' hidden' : ''; ?>>
+                data-tile="<?php echo htmlspecialchars($portfolio['slug'] ?? ''); ?>" <?php echo $index >= PORTFOLIO_HOME_MAX ? ' hidden' : ''; ?>>
                 <div class="port-thumb port-thumb--bare">
                   <span class="port-type port-type--above"><?php echo htmlspecialchars($badge); ?></span>
                   <?php if (!empty($portfolio['image_path']) && portfolio_image_meta($portfolio['image_path'])): ?>
@@ -841,8 +729,7 @@ if ($heroDescription === '') {
                       $portfolio['image_path'],
                       $portfolio['title'] . ' mockup',
                       [
-                        'loading' => $index === 0 ? 'eager' : 'lazy',
-                        'fetchpriority' => $index === 0 ? 'high' : '',
+                        'loading' => 'lazy',
                       ]
                     );
                     ?>
@@ -858,15 +745,13 @@ if ($heroDescription === '') {
                   <p class="port-cat"><?php echo htmlspecialchars($badge); ?></p>
                   <p><?php echo htmlspecialchars($portfolio['short_description']); ?></p>
                   <?php if ($cardLink && !$cardLink['external']): ?>
-                    <a href="<?php echo htmlspecialchars($cardLink['href']); ?>"
-                      class="port-demo-link" data-track="demo"
+                    <a href="<?php echo htmlspecialchars($cardLink['href']); ?>" class="port-demo-link" data-track="demo"
                       data-demo-slug="<?php echo htmlspecialchars($portfolio['slug']); ?>">
                       <?php echo htmlspecialchars($cardLink['label']); ?> &rarr;
                     </a>
                   <?php elseif ($cardLink): ?>
-                    <a href="<?php echo htmlspecialchars($cardLink['href']); ?>"
-                      class="port-demo-link" target="_blank" rel="noopener noreferrer"
-                      data-track="cta" data-cta-location="portfolio-home">
+                    <a href="<?php echo htmlspecialchars($cardLink['href']); ?>" class="port-demo-link" target="_blank"
+                      rel="noopener noreferrer" data-track="cta" data-cta-location="portfolio-home">
                       <?php echo htmlspecialchars($cardLink['label']); ?> &rarr;
                     </a>
                     <span class="port-access">Private system</span>
@@ -880,15 +765,19 @@ if ($heroDescription === '') {
           <?php endif; ?>
         </div>
         <div class="portfolio-more reveal">
-          <a id="portfolioViewAll" class="btn btn-outline" href="<?php echo htmlspecialchars(portfolio_url()); ?>" data-track="cta" data-cta-location="portfolio-home">View all work &rarr;</a>
-          <p class="portfolio-more-note"><?php echo count($portfolios); ?> portfolio entries across <?php echo count(array_unique(array_filter(array_column($portfolios, 'industry')))); ?> industries</p>
+          <a id="portfolioViewAll" class="btn btn-outline" href="<?php echo htmlspecialchars(portfolio_url()); ?>"
+            data-track="cta" data-cta-location="portfolio-home">View all work &rarr;</a>
+          <p class="portfolio-more-note"><?php echo count($portfolios); ?> portfolio entries across
+            <?php echo count(array_unique(array_filter(array_column($portfolios, 'industry')))); ?> industries
+          </p>
         </div>
         <div class="mid-cta reveal">
           <div>
             <h3>Need an ERP, CRM, HMS, TMS, or portal like these?</h3>
             <p>Share your workflow and we will suggest the quickest useful first phase.</p>
           </div>
-          <a href="#contact" class="btn btn-primary" data-track="cta" data-cta-location="after-portfolio">Talk to Our Team</a>
+          <a href="#contact" class="btn btn-primary" data-track="cta" data-cta-location="after-portfolio">Talk to Our
+            Team</a>
         </div>
       </div>
     </section>
@@ -901,65 +790,85 @@ if ($heroDescription === '') {
           <h2 id="cs-heading" class="section-title">Outcomes our clients see in practice.</h2>
         </div>
         <div class="cs-grid proof-grid">
-          <article class="cs-card reveal proof-card" data-track="proof-card" data-proof-type="tms">
-            <p class="cs-meta">TMS · Logistics &amp; Transport</p>
-            <h3>Faster dispatch planning for transport teams</h3>
-            <p><strong>Problem:</strong> manual trip planning and billing delays. <strong>Solution:</strong> TMS with
-              trips, route visibility, POD capture, and billing workflows. <strong>Result:</strong> dispatch work moves
-              from scattered calls and sheets into one operational dashboard.</p>
-            <a href="<?= BASE_PATH ?>/demo/tms" class="proof-link" target="_blank" rel="noopener"
-              data-track="demo" data-demo-slug="tms">View TMS proof &rarr;</a>
+          <article class="cs-card cs-card--featured reveal proof-card" data-track="proof-card" data-proof-type="tms">
+            <div class="cs-card__media">
+              <img src="<?= BASE_PATH ?>/assets/img/tms-fleet.webp" alt="TransNav TMS fleet dashboard showing live routes and vehicle status" loading="lazy">
+              <span class="cs-card__media-label">Live fleet dashboard</span>
+              <a class="cs-card__media-cta" href="<?= BASE_PATH ?>/demo/tms" target="_blank" rel="noopener" data-track="demo" data-demo-slug="tms">Open live demo <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="cs-card__content">
+              <p class="cs-meta">TMS · Logistics &amp; Transport</p>
+              <h3>Faster dispatch planning for transport teams</h3>
+              <div class="cs-story">
+                <p><strong>Problem</strong><span>Manual trip planning and billing delays.</span></p>
+                <p><strong>Solution</strong><span>Trips, route visibility, POD capture, and billing workflows in one system.</span></p>
+                <p><strong>Result</strong><span>Dispatch work moves from scattered calls and sheets into one operational dashboard.</span></p>
+              </div>
+              <a href="<?= BASE_PATH ?>/demo/tms" class="proof-link" target="_blank" rel="noopener" data-track="demo"
+                data-demo-slug="tms">Open the live TMS proof &rarr;</a>
+            </div>
           </article>
           <article class="cs-card reveal reveal-delay-1 proof-card" data-track="proof-card" data-proof-type="hms">
+            <div class="cs-card__preview"><img src="<?= BASE_PATH ?>/assets/img/hms-hospital.webp" alt="Hospital management dashboard preview" loading="lazy"><span>Patient operations</span><a class="cs-card__preview-cta" href="<?= BASE_PATH ?>/demo/hms" target="_blank" rel="noopener" data-track="demo" data-demo-slug="hms">Open live demo <span aria-hidden="true">↗</span></a></div>
             <p class="cs-meta">HMS · Healthcare</p>
             <h3>Cleaner patient, billing, pharmacy, and appointment flow</h3>
-            <p><strong>Problem:</strong> fragmented OPD/IPD records and slow billing. <strong>Solution:</strong> HMS
-              modules for registration, scheduling, billing, pharmacy, and reports. <strong>Result:</strong> staff work
-              from a shared patient journey instead of disconnected registers.</p>
-            <a href="<?= BASE_PATH ?>/demo/hms" class="proof-link" target="_blank" rel="noopener"
-              data-track="demo" data-demo-slug="hms">Explore the hospital management system demo &rarr;</a>
+            <div class="cs-story">
+              <p><strong>Problem</strong><span>Fragmented OPD/IPD records and slow billing.</span></p>
+              <p><strong>Solution</strong><span>HMS modules for registration, scheduling, billing, pharmacy, and reports.</span></p>
+              <p><strong>Result</strong><span>Staff work from a shared patient journey instead of disconnected registers.</span></p>
+            </div>
+            <a href="<?= BASE_PATH ?>/demo/hms" class="proof-link" target="_blank" rel="noopener" data-track="demo"
+              data-demo-slug="hms">Explore the hospital management system demo &rarr;</a>
           </article>
           <article class="cs-card reveal reveal-delay-2 proof-card" data-track="proof-card" data-proof-type="erp">
+            <div class="cs-card__preview"><img src="<?= BASE_PATH ?>/assets/img/erp-dashboard.webp" alt="ERP dashboard preview" loading="lazy"><span>Business control</span><a class="cs-card__preview-cta" href="<?= BASE_PATH ?>/demo/erp" target="_blank" rel="noopener" data-track="demo" data-demo-slug="erp">Open live demo <span aria-hidden="true">↗</span></a></div>
             <p class="cs-meta">ERP · Inventory &amp; Operations</p>
             <h3>One place for inventory, sales, purchases, finance, and approvals</h3>
-            <p><strong>Problem:</strong> owners could not see live stock, orders, payments, and branch performance.
-              <strong>Solution:</strong> modular ERP dashboard with role-based access. <strong>Result:</strong>
-              decisions move from delayed reports to current business data.
-            </p>
+            <div class="cs-story">
+              <p><strong>Problem</strong><span>Owners could not see live stock, orders, payments, and branch performance.</span></p>
+              <p><strong>Solution</strong><span>Modular ERP dashboard with role-based access.</span></p>
+              <p><strong>Result</strong><span>Decisions move from delayed reports to current business data.</span></p>
+            </div>
             <div class="u-stack-row">
-              <a href="<?= BASE_PATH ?>/demo/erp" class="proof-link" target="_blank" rel="noopener"
-                data-track="demo" data-demo-slug="erp">View ERP proof &rarr;</a>
+              <a href="<?= BASE_PATH ?>/demo/erp" class="proof-link" target="_blank" rel="noopener" data-track="demo"
+                data-demo-slug="erp">View ERP proof &rarr;</a>
               <a href="<?= BASE_PATH ?>/services/manufacturing-erp/" class="proof-link u-muted-link"
                 data-track="proof-card" data-proof-type="mfg-erp">Manufacturing ERP &rarr;</a>
             </div>
           </article>
           <article class="cs-card reveal proof-card" data-track="proof-card" data-proof-type="portal">
+            <div class="cs-card__preview"><img src="<?= BASE_PATH ?>/assets/img/portfolio/crm.webp" alt="Customer portal dashboard preview" loading="lazy"><span>Customer workspace</span></div>
             <p class="cs-meta">Portal · Dealers &amp; Customers</p>
             <h3>Self-service ordering and customer visibility</h3>
-            <p><strong>Problem:</strong> repeat orders, invoices, and follow-ups stayed on phone calls.
-              <strong>Solution:</strong> dealer or customer portal with pricing, order status, invoices, and support.
-              <strong>Result:</strong> fewer manual follow-ups and cleaner repeat transactions.
-            </p>
+            <div class="cs-story">
+              <p><strong>Problem</strong><span>Repeat orders, invoices, and follow-ups stayed on phone calls.</span></p>
+              <p><strong>Solution</strong><span>Dealer or customer portal with pricing, order status, invoices, and support.</span></p>
+              <p><strong>Result</strong><span>Fewer manual follow-ups and cleaner repeat transactions.</span></p>
+            </div>
             <a href="<?= BASE_PATH ?>/services/ecommerce/" class="proof-link" data-track="proof-card"
               data-proof-type="portal-detail">Build a portal &rarr;</a>
           </article>
           <article class="cs-card reveal reveal-delay-1 proof-card" data-track="proof-card" data-proof-type="analytics">
+            <div class="cs-card__preview"><img src="<?= BASE_PATH ?>/assets/img/erp-dashboard.webp" alt="Analytics dashboard preview" loading="lazy"><span>Live reporting</span></div>
             <p class="cs-meta">Dashboards · Analytics</p>
             <h3>Live KPIs instead of manual Excel reporting</h3>
-            <p><strong>Problem:</strong> leadership reporting was delayed across ERP, accounts, and sales systems.
-              <strong>Solution:</strong> BI dashboards and automated reports. <strong>Result:</strong> leadership gets
-              daily visibility into revenue, stock, margins, sales, and operations.
-            </p>
+            <div class="cs-story">
+              <p><strong>Problem</strong><span>Leadership reporting was delayed across ERP, accounts, and sales systems.</span></p>
+              <p><strong>Solution</strong><span>BI dashboards and automated reports.</span></p>
+              <p><strong>Result</strong><span>Leadership gets daily visibility into revenue, stock, margins, sales, and operations.</span></p>
+            </div>
             <a href="<?= BASE_PATH ?>/services/data-analytics/" class="proof-link" data-track="proof-card"
               data-proof-type="analytics-detail">Scope dashboards &rarr;</a>
           </article>
           <article class="cs-card reveal reveal-delay-2 proof-card" data-track="proof-card" data-proof-type="pms">
+            <div class="cs-card__preview"><img src="<?= BASE_PATH ?>/assets/img/portfolio/newgen-erp.webp" alt="Operations workflow product preview" loading="lazy"><span>Operational workflow</span></div>
             <p class="cs-meta">PMS · Hospitality</p>
             <h3>Reservations, housekeeping, billing, and guest workflows in sync</h3>
-            <p><strong>Problem:</strong> front desk, housekeeping, POS, and OTA bookings operated separately.
-              <strong>Solution:</strong> hotel PMS with operational modules and reporting. <strong>Result:</strong>
-              fewer booking mistakes and clearer day-to-day room control.
-            </p>
+            <div class="cs-story">
+              <p><strong>Problem</strong><span>Front desk, housekeeping, POS, and OTA bookings operated separately.</span></p>
+              <p><strong>Solution</strong><span>Hotel PMS with operational modules and reporting.</span></p>
+              <p><strong>Result</strong><span>Fewer booking mistakes and clearer day-to-day room control.</span></p>
+            </div>
             <a href="<?= BASE_PATH ?>/services/industry-systems/" class="proof-link" data-track="proof-card"
               data-proof-type="pms-detail">Explore PMS systems &rarr;</a>
           </article>
@@ -969,7 +878,8 @@ if ($heroDescription === '') {
             <h3>Have a similar workflow problem?</h3>
             <p>Send a short requirement and we will respond with the likely first phase and timeline.</p>
           </div>
-          <a href="#contact" class="btn btn-primary" data-track="cta" data-cta-location="after-proof">Talk to Our Team</a>
+          <a href="#contact" class="btn btn-primary" data-track="cta" data-cta-location="after-proof">Talk to Our
+            Team</a>
         </div>
       </div>
     </section>
@@ -996,47 +906,11 @@ if ($heroDescription === '') {
           </article>
           <article class="resource-card reveal reveal-delay-2">
             <p class="res-cat">AI · Engineering practice</p>
-            <h3><a href="<?= BASE_PATH ?>/blog/agentic-ai-software-development">Agentic AI in software development</a></h3>
-            <p>How goal-driven AI agents plan, write and test code, and the guardrails a team needs before using them.</p>
+            <h3><a href="<?= BASE_PATH ?>/blog/agentic-ai-software-development">Agentic AI in software development</a>
+            </h3>
+            <p>How goal-driven AI agents plan, write and test code, and the guardrails a team needs before using them.
+            </p>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════ TECH STACK ═══════════════════════════════ -->
-    <section id="tech-stack" aria-labelledby="tech-heading">
-      <div class="container">
-        <div class="reveal">
-          <p class="section-label">Technology</p>
-          <h2 id="tech-heading" class="section-title">Modern, battle‑tested technology stack.</h2>
-          <p class="section-sub">Technologies that balance innovation with stability; so your systems stay performant,
-            maintainable, and secure.</p>
-        </div>
-        <div class="tech-grid">
-          <div class="tech-card reveal">
-            <h3>Backend &amp; APIs</h3>
-            <p>Laravel, Node.js, Spring Boot, Python / Django</p>
-          </div>
-          <div class="tech-card reveal reveal-delay-1">
-            <h3>Frontend</h3>
-            <p>React, Three.js, HTML5, CSS3, modern JavaScript</p>
-          </div>
-          <div class="tech-card reveal reveal-delay-2">
-            <h3>Mobile</h3>
-            <p>Flutter, React Native for Android &amp; iOS</p>
-          </div>
-          <div class="tech-card reveal">
-            <h3>Data &amp; Storage</h3>
-            <p>PostgreSQL, MongoDB, Redis, modern analytics tools</p>
-          </div>
-          <div class="tech-card reveal reveal-delay-1">
-            <h3>IoT &amp; Embedded</h3>
-            <p>MATLAB, LabVIEW, Keil, Arduino, custom firmware</p>
-          </div>
-          <div class="tech-card reveal reveal-delay-2">
-            <h3>Specialised</h3>
-            <p>Blockchain integrations, third‑party platform connectors</p>
-          </div>
         </div>
       </div>
     </section>
@@ -1139,18 +1013,21 @@ if ($heroDescription === '') {
         </div>
         <div class="faq-list">
           <div class="faq-item">
-            <button class="faq-q" aria-expanded="false">What is custom ERP development in India?<svg
+            <button type="button" class="faq-q" aria-expanded="false">What is custom ERP development in India?<svg
                 xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2" aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19" />
                 <line x1="5" y1="12" x2="19" y2="12" />
               </svg></button>
             <div class="faq-a">
-              <div class="faq-a-inner">Custom enterprise resource planning (ERP) development means building connected software around a company's operations. Dashandots develops ERP systems for Indian businesses, with modules such as inventory, procurement, finance, sales and approvals. Integrations, migration, source-code ownership and support are defined in the project scope and agreement.</div>
+              <div class="faq-a-inner">Custom enterprise resource planning (ERP) development means building connected
+                software around a company's operations. Dashandots develops ERP systems for Indian businesses, with
+                modules such as inventory, procurement, finance, sales and approvals. Integrations, migration,
+                source-code ownership and support are defined in the project scope and agreement.</div>
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-q" aria-expanded="false">Do you work with small and mid‑size businesses?<svg
+            <button type="button" class="faq-q" aria-expanded="false">Do you work with small and mid‑size businesses?<svg
                 xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2" aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19" />
@@ -1162,7 +1039,7 @@ if ($heroDescription === '') {
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-q" aria-expanded="false">How do you estimate cost and timeline for a project?<svg
+            <button type="button" class="faq-q" aria-expanded="false">How do you estimate cost and timeline for a project?<svg
                 xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2" aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19" />
@@ -1175,7 +1052,7 @@ if ($heroDescription === '') {
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-q" aria-expanded="false">Can you integrate with existing tools like Tally or a legacy
+            <button type="button" class="faq-q" aria-expanded="false">Can you integrate with existing tools like Tally or a legacy
               ERP?<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2" aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19" />
@@ -1188,18 +1065,20 @@ if ($heroDescription === '') {
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-q" aria-expanded="false">What happens after the project goes live?<svg
+            <button type="button" class="faq-q" aria-expanded="false">What happens after the project goes live?<svg
                 xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2" aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19" />
                 <line x1="5" y1="12" x2="19" y2="12" />
               </svg></button>
             <div class="faq-a">
-              <div class="faq-a-inner">We offer support and annual maintenance contract (AMC) options. The agreement defines monitoring, bug fixes, security updates and response terms. Enhancements and new features are scoped separately unless explicitly included.</div>
+              <div class="faq-a-inner">We offer support and annual maintenance contract (AMC) options. The agreement
+                defines monitoring, bug fixes, security updates and response terms. Enhancements and new features are
+                scoped separately unless explicitly included.</div>
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-q" aria-expanded="false">What engagement models do you offer?<svg
+            <button type="button" class="faq-q" aria-expanded="false">What engagement models do you offer?<svg
                 xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2" aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19" />
@@ -1212,7 +1091,7 @@ if ($heroDescription === '') {
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-q" aria-expanded="false">Are you a software development company in Delhi, India?<svg
+            <button type="button" class="faq-q" aria-expanded="false">Are you a software development company in Delhi, India?<svg
                 xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2" aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19" />
@@ -1226,7 +1105,7 @@ if ($heroDescription === '') {
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-q" aria-expanded="false">Do you build hotel management software and property management
+            <button type="button" class="faq-q" aria-expanded="false">Do you build hotel management software and property management
               systems (PMS)?<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19" />
@@ -1240,7 +1119,7 @@ if ($heroDescription === '') {
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-q" aria-expanded="false">Can you develop custom project management software?<svg
+            <button type="button" class="faq-q" aria-expanded="false">Can you develop custom project management software?<svg
                 xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2" aria-hidden="true">
                 <line x1="12" y1="5" x2="12" y2="19" />
@@ -1299,7 +1178,7 @@ if ($heroDescription === '') {
             <h3 class="wizard-pane-title">What are you looking to build?</h3>
             <p class="wizard-pane-sub">Select the type of software that best matches your requirement.</p>
             <div class="wiz-type-grid" id="typeGrid">
-              <div class="wiz-type-card" data-type="Website">
+<label class="wiz-type-card" data-type="Website"><input type="radio" name="project-type" value="Website">
                 <div class="wt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C8293E" stroke-width="1.7"
                     stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="12" cy="12" r="9" />
@@ -1307,8 +1186,8 @@ if ($heroDescription === '') {
                     <path d="M3 12 H21 M3.5 8 H20.5 M3.5 16 H20.5" />
                   </svg></div>
                 <div class="wt-label">Website / Landing Page</div>
-              </div>
-              <div class="wiz-type-card" data-type="Web App">
+              </label>
+<label class="wiz-type-card" data-type="Web App"><input type="radio" name="project-type" value="Web App">
                 <div class="wt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C8293E" stroke-width="1.7"
                     stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
                     <rect x="2" y="4" width="20" height="14" rx="2" />
@@ -1318,8 +1197,8 @@ if ($heroDescription === '') {
                     <path d="M13 14 H17" />
                   </svg></div>
                 <div class="wt-label">Custom Web App / Portal</div>
-              </div>
-              <div class="wiz-type-card" data-type="Mobile App">
+              </label>
+<label class="wiz-type-card" data-type="Mobile App"><input type="radio" name="project-type" value="Mobile App">
                 <div class="wt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C8293E" stroke-width="1.7"
                     stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
                     <rect x="6" y="1" width="12" height="22" rx="3" />
@@ -1327,8 +1206,8 @@ if ($heroDescription === '') {
                     <path d="M9 4.5 H15" />
                   </svg></div>
                 <div class="wt-label">Mobile App (iOS / Android)</div>
-              </div>
-              <div class="wiz-type-card" data-type="ERP">
+              </label>
+<label class="wiz-type-card" data-type="ERP"><input type="radio" name="project-type" value="ERP">
                 <div class="wt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C8293E" stroke-width="1.7"
                     stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
                     <rect x="3" y="3" width="18" height="20" rx="1.5" />
@@ -1339,8 +1218,8 @@ if ($heroDescription === '') {
                     <path d="M7 6 H10 M14 6 H17" />
                   </svg></div>
                 <div class="wt-label">ERP / Business Management</div>
-              </div>
-              <div class="wiz-type-card" data-type="CRM">
+              </label>
+<label class="wiz-type-card" data-type="CRM"><input type="radio" name="project-type" value="CRM">
                 <div class="wt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C8293E" stroke-width="1.7"
                     stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
                     <path d="M2 8 L8 5 L12 8 L16 5 L22 8" />
@@ -1349,8 +1228,8 @@ if ($heroDescription === '') {
                     <path d="M12 8 L12 14" />
                   </svg></div>
                 <div class="wt-label">CRM / Sales Pipeline</div>
-              </div>
-              <div class="wiz-type-card" data-type="TMS">
+              </label>
+<label class="wiz-type-card" data-type="TMS"><input type="radio" name="project-type" value="TMS">
                 <div class="wt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C8293E" stroke-width="1.7"
                     stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
                     <rect x="1" y="8" width="13" height="10" rx="1.5" />
@@ -1361,8 +1240,8 @@ if ($heroDescription === '') {
                     <path d="M18 11 L18 15 L22 15" />
                   </svg></div>
                 <div class="wt-label">Transport &amp; Logistics (TMS)</div>
-              </div>
-              <div class="wiz-type-card" data-type="HMS">
+              </label>
+<label class="wiz-type-card" data-type="HMS"><input type="radio" name="project-type" value="HMS">
                 <div class="wt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C8293E" stroke-width="1.7"
                     stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
                     <rect x="3" y="6" width="18" height="17" rx="1.5" />
@@ -1373,8 +1252,8 @@ if ($heroDescription === '') {
                     <rect x="14" y="15" width="3.5" height="5.5" rx="0.5" />
                   </svg></div>
                 <div class="wt-label">Hospital / Clinic (HMS)</div>
-              </div>
-              <div class="wiz-type-card" data-type="Hotel PMS">
+              </label>
+<label class="wiz-type-card" data-type="Hotel PMS"><input type="radio" name="project-type" value="Hotel PMS">
                 <div class="wt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C8293E" stroke-width="1.7"
                     stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
                     <rect x="2" y="4" width="20" height="19" rx="1.5" />
@@ -1385,8 +1264,8 @@ if ($heroDescription === '') {
                     <path d="M7 4 V2 M12 4 V2 M17 4 V2" />
                   </svg></div>
                 <div class="wt-label">Hotel / Property (PMS)</div>
-              </div>
-              <div class="wiz-type-card" data-type="Finance Software">
+              </label>
+<label class="wiz-type-card" data-type="Finance Software"><input type="radio" name="project-type" value="Finance Software">
                 <div class="wt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C8293E" stroke-width="1.7"
                     stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
                     <rect x="2" y="8" width="20" height="14" rx="2" />
@@ -1397,8 +1276,8 @@ if ($heroDescription === '') {
                     <circle cx="19" cy="15" r="1" fill="#C8293E" stroke="none" />
                   </svg></div>
                 <div class="wt-label">Finance &amp; Accounting</div>
-              </div>
-              <div class="wiz-type-card" data-type="IoT/Embedded">
+              </label>
+<label class="wiz-type-card" data-type="IoT/Embedded"><input type="radio" name="project-type" value="IoT/Embedded">
                 <div class="wt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C8293E" stroke-width="1.7"
                     stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="12" cy="12" r="3.5" />
@@ -1407,11 +1286,11 @@ if ($heroDescription === '') {
                       stroke-linejoin="round" />
                   </svg></div>
                 <div class="wt-label">IoT / Embedded System</div>
-              </div>
+              </label>
             </div>
             <div class="wizard-nav">
               <div></div>
-              <button class="wiz-btn wiz-btn-primary" id="step1Next" disabled onclick="wizNext(1)">Next: Scale &amp;
+              <button type="button" class="wiz-btn wiz-btn-primary" id="step1Next" disabled onclick="wizNext(1)">Next: Scale &amp;
                 Size →</button>
             </div>
           </div>
@@ -1421,7 +1300,7 @@ if ($heroDescription === '') {
             <h3 class="wizard-pane-title">What is the scale of this project?</h3>
             <p class="wizard-pane-sub">This helps us gauge team size, architecture complexity, and timelines.</p>
             <div class="wiz-scale-options" id="scaleGrid">
-              <label class="wiz-radio-card" data-scale="Small" onclick="selectScale(this)">
+              <label class="wiz-radio-card" data-scale="Small">
                 <input type="radio" name="scale" value="Small">
                 <div>
                   <div class="wrc-title">Small | Startup / MVP</div>
@@ -1429,14 +1308,14 @@ if ($heroDescription === '') {
                     limited users.</div>
                 </div>
               </label>
-              <label class="wiz-radio-card" data-scale="Medium" onclick="selectScale(this)">
+              <label class="wiz-radio-card" data-scale="Medium">
                 <input type="radio" name="scale" value="Medium">
                 <div>
                   <div class="wrc-title">Medium | Growing Business</div>
                   <div class="wrc-desc">10–200 users, multiple departments, moderate integrations, some reporting.</div>
                 </div>
               </label>
-              <label class="wiz-radio-card" data-scale="Large" onclick="selectScale(this)">
+              <label class="wiz-radio-card" data-scale="Large">
                 <input type="radio" name="scale" value="Large">
                 <div>
                   <div class="wrc-title">Large | Enterprise / Multi-location</div>
@@ -1446,8 +1325,8 @@ if ($heroDescription === '') {
               </label>
             </div>
             <div class="wizard-nav">
-              <button class="wiz-btn wiz-btn-secondary" onclick="wizBack(2)">← Back</button>
-              <button class="wiz-btn wiz-btn-primary" id="step2Next" disabled onclick="wizNext(2)">Next: Key Features
+              <button type="button" class="wiz-btn wiz-btn-secondary" onclick="wizBack(2)">← Back</button>
+              <button type="button" class="wiz-btn wiz-btn-primary" id="step2Next" disabled onclick="wizNext(2)">Next: Key Features
                 →</button>
             </div>
           </div>
@@ -1457,36 +1336,36 @@ if ($heroDescription === '') {
             <h3 class="wizard-pane-title">Which features are most important?</h3>
             <p class="wizard-pane-sub">Select all that apply: each feature shapes the scope and timeline.</p>
             <div class="wiz-check-grid" id="featuresGrid">
-              <label class="wiz-check-card" onclick="toggleCheck(this)"><input type="checkbox"
+              <label class="wiz-check-card"><input type="checkbox"
                   value="User roles &amp; permissions"><span class="wcc-label">User roles &amp;
                   permissions</span></label>
-              <label class="wiz-check-card" onclick="toggleCheck(this)"><input type="checkbox"
+              <label class="wiz-check-card"><input type="checkbox"
                   value="Dashboard &amp; analytics"><span class="wcc-label">Dashboard &amp; analytics</span></label>
-              <label class="wiz-check-card" onclick="toggleCheck(this)"><input type="checkbox"
+              <label class="wiz-check-card"><input type="checkbox"
                   value="Notifications &amp; alerts"><span class="wcc-label">Notifications &amp; alerts</span></label>
-              <label class="wiz-check-card" onclick="toggleCheck(this)"><input type="checkbox"
+              <label class="wiz-check-card"><input type="checkbox"
                   value="Document management"><span class="wcc-label">Document management</span></label>
-              <label class="wiz-check-card" onclick="toggleCheck(this)"><input type="checkbox"
+              <label class="wiz-check-card"><input type="checkbox"
                   value="Automated workflows"><span class="wcc-label">Automated workflows</span></label>
-              <label class="wiz-check-card" onclick="toggleCheck(this)"><input type="checkbox"
+              <label class="wiz-check-card"><input type="checkbox"
                   value="Mobile app companion"><span class="wcc-label">Mobile app companion</span></label>
-              <label class="wiz-check-card" onclick="toggleCheck(this)"><input type="checkbox"
+              <label class="wiz-check-card"><input type="checkbox"
                   value="Reports &amp; exports"><span class="wcc-label">Reports &amp; exports</span></label>
-              <label class="wiz-check-card" onclick="toggleCheck(this)"><input type="checkbox"
+              <label class="wiz-check-card"><input type="checkbox"
                   value="Real-time tracking / maps"><span class="wcc-label">Real-time tracking / maps</span></label>
-              <label class="wiz-check-card" onclick="toggleCheck(this)"><input type="checkbox"
+              <label class="wiz-check-card"><input type="checkbox"
                   value="AI / ML features"><span class="wcc-label">AI / ML features</span></label>
-              <label class="wiz-check-card" onclick="toggleCheck(this)"><input type="checkbox"
+              <label class="wiz-check-card"><input type="checkbox"
                   value="Multi-language / localisation"><span class="wcc-label">Multi-language /
                   localisation</span></label>
-              <label class="wiz-check-card" onclick="toggleCheck(this)"><input type="checkbox"
+              <label class="wiz-check-card"><input type="checkbox"
                   value="Online payments"><span class="wcc-label">Online payments</span></label>
-              <label class="wiz-check-card" onclick="toggleCheck(this)"><input type="checkbox"
+              <label class="wiz-check-card"><input type="checkbox"
                   value="API for third-party access"><span class="wcc-label">API for third-party access</span></label>
             </div>
             <div class="wizard-nav">
-              <button class="wiz-btn wiz-btn-secondary" onclick="wizBack(3)">← Back</button>
-              <button class="wiz-btn wiz-btn-primary" onclick="wizNext(3)">Next: Integrations →</button>
+              <button type="button" class="wiz-btn wiz-btn-secondary" onclick="wizBack(3)">← Back</button>
+              <button type="button" class="wiz-btn wiz-btn-primary" onclick="wizNext(3)">Next: Integrations →</button>
             </div>
           </div>
 
@@ -1495,30 +1374,30 @@ if ($heroDescription === '') {
             <h3 class="wizard-pane-title">Any integrations or platforms needed?</h3>
             <p class="wizard-pane-sub">Integrations add real complexity. Select any that apply.</p>
             <div class="wiz-check-grid" id="integrationsGrid">
-              <label class="wiz-check-card" onclick="toggleCheck(this)"><input type="checkbox"
+              <label class="wiz-check-card"><input type="checkbox"
                   value="Tally / accounting software"><span class="wcc-label">Tally / accounting software</span></label>
-              <label class="wiz-check-card" onclick="toggleCheck(this)"><input type="checkbox"
+              <label class="wiz-check-card"><input type="checkbox"
                   value="Payment gateway (Razorpay, Stripe)"><span class="wcc-label">Payment gateway</span></label>
-              <label class="wiz-check-card" onclick="toggleCheck(this)"><input type="checkbox"
+              <label class="wiz-check-card"><input type="checkbox"
                   value="WhatsApp / SMS notifications"><span class="wcc-label">WhatsApp / SMS
                   notifications</span></label>
-              <label class="wiz-check-card" onclick="toggleCheck(this)"><input type="checkbox"
+              <label class="wiz-check-card"><input type="checkbox"
                   value="GST / e-invoicing (IRP)"><span class="wcc-label">GST / e-invoicing (IRP)</span></label>
-              <label class="wiz-check-card" onclick="toggleCheck(this)"><input type="checkbox"
+              <label class="wiz-check-card"><input type="checkbox"
                   value="GPS / fleet tracking"><span class="wcc-label">GPS / fleet tracking</span></label>
-              <label class="wiz-check-card" onclick="toggleCheck(this)"><input type="checkbox"
+              <label class="wiz-check-card"><input type="checkbox"
                   value="IoT sensors / devices"><span class="wcc-label">IoT sensors / devices</span></label>
-              <label class="wiz-check-card" onclick="toggleCheck(this)"><input type="checkbox"
+              <label class="wiz-check-card"><input type="checkbox"
                   value="Third-party REST APIs"><span class="wcc-label">Third-party REST APIs</span></label>
-              <label class="wiz-check-card" onclick="toggleCheck(this)"><input type="checkbox"
+              <label class="wiz-check-card"><input type="checkbox"
                   value="Google / Microsoft SSO"><span class="wcc-label">Google / Microsoft SSO</span></label>
-              <label class="wiz-check-card" onclick="toggleCheck(this)"><input type="checkbox"
+              <label class="wiz-check-card"><input type="checkbox"
                   value="Cloud storage (AWS S3 / Azure)"><span class="wcc-label">Cloud storage (AWS /
                   Azure)</span></label>
             </div>
             <div class="wizard-nav">
-              <button class="wiz-btn wiz-btn-secondary" onclick="wizBack(4)">← Back</button>
-              <button class="wiz-btn wiz-btn-primary" onclick="wizNext(4)">Next: Your Details →</button>
+              <button type="button" class="wiz-btn wiz-btn-secondary" onclick="wizBack(4)">← Back</button>
+              <button type="button" class="wiz-btn wiz-btn-primary" onclick="wizNext(4)">Next: Your Details →</button>
             </div>
           </div>
 
@@ -1529,29 +1408,30 @@ if ($heroDescription === '') {
             <div class="wizard-contact-grid">
               <div class="wiz-input-group">
                 <label for="wizName">Your name <span class="u-req">*</span></label>
-                <input type="text" id="wizName" placeholder="e.g. Rahul Sharma" autocomplete="name">
+                <input type="text" id="wizName" placeholder="e.g. Rahul Sharma" maxlength="100" autocomplete="name" required>
               </div>
               <div class="wiz-input-group">
                 <label for="wizEmail">Email address <span class="u-req">*</span></label>
-                <input type="email" id="wizEmail" placeholder="you@company.com" autocomplete="email">
+                <input type="email" id="wizEmail" placeholder="you@company.com" maxlength="254" autocomplete="email" required>
               </div>
               <div class="wiz-input-group">
                 <label for="wizCompany">Company / Organisation</label>
-                <input type="text" id="wizCompany" placeholder="Your company name" autocomplete="organization">
+                <input type="text" id="wizCompany" placeholder="Your company name" maxlength="120" autocomplete="organization">
               </div>
               <div class="wiz-input-group">
                 <label for="wizPhone">Phone (optional)</label>
-                <input type="tel" id="wizPhone" placeholder="+91 98765 43210" autocomplete="tel">
+                <input type="tel" id="wizPhone" placeholder="+91 98765 43210" maxlength="30" autocomplete="tel">
               </div>
             </div>
             <div class="wiz-input-group u-group-gap">
               <label for="wizIdea">Describe your idea in a few words</label>
-              <textarea id="wizIdea"
+              <textarea id="wizIdea" maxlength="600" aria-describedby="wiz-idea-help"
                 placeholder="e.g. I need a fleet tracking app for my logistics company with billing and driver management…"></textarea>
+              <small id="wiz-idea-help" class="form-help">Up to 600 characters. Do not include passwords or confidential data.</small>
             </div>
             <div class="wizard-nav">
-              <button class="wiz-btn wiz-btn-secondary" onclick="wizBack(5)">← Back</button>
-              <button class="wiz-btn wiz-btn-primary" id="step5Generate" onclick="generateBrief()">Generate My Project
+              <button type="button" class="wiz-btn wiz-btn-secondary" onclick="wizBack(5)">← Back</button>
+              <button type="button" class="wiz-btn wiz-btn-primary" id="step5Generate" onclick="generateBrief()">Generate My Project
                 Brief</button>
             </div>
           </div>
@@ -1562,7 +1442,7 @@ if ($heroDescription === '') {
               <div class="wiz-result-header">
                 <div>
                   <div class="u-res-label">AI-Generated Project Brief</div>
-                  <div class="wiz-result-title">Project Brief for <span id="resProjectType">—</span></div>
+                  <h3 class="wiz-result-title" id="wizResultHeading" tabindex="-1">Project Brief for <span id="resProjectType">—</span></h3>
                   <div class="u-res-client" id="resClientName"></div>
                 </div>
                 <div class="wiz-badges">
@@ -1594,7 +1474,8 @@ if ($heroDescription === '') {
               </div>
               <div class="wiz-enquiry-card">
                 <div class="wiz-enquiry-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#C8293E" stroke-width="1.7"
-                    stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
                     <rect x="3" y="5" width="18" height="14" rx="2" />
                     <path d="M3 8 L12 13 L21 8" />
                     <path d="M16 3 L18 5 L16 7" />
@@ -1606,9 +1487,9 @@ if ($heroDescription === '') {
                 </div>
               </div>
               <div class="wiz-result-actions">
-                <button class="wiz-btn wiz-btn-primary" onclick="prefillContactForm()">→ Pre-fill Enquiry Form &amp;
+                <button type="button" class="wiz-btn wiz-btn-primary" onclick="prefillContactForm()">→ Pre-fill Enquiry Form &amp;
                   Send</button>
-                <button class="wiz-btn wiz-btn-secondary" onclick="resetWizard()">↺ Start Over</button>
+                <button type="button" class="wiz-btn wiz-btn-secondary" onclick="resetWizard()">↺ Start Over</button>
                 <p class="wiz-assurance">No obligation · Proposal within 48 hours · Your brief is already pre-filled</p>
               </div>
             </div>
@@ -1626,7 +1507,8 @@ if ($heroDescription === '') {
             <h2>Ready to centralise your operations on custom software?</h2>
             <p>Tell us about your workflow and we'll respond within 48 hours with the likely approach and timeline.</p>
           </div>
-          <a href="#contact" class="btn btn-white" data-track="cta" data-cta-location="contact-strip">Talk to Our Team</a>
+          <a href="#contact" class="btn btn-white" data-track="cta" data-cta-location="contact-strip">Talk to Our
+            Team</a>
         </div>
       </div>
     </div>
@@ -1652,22 +1534,22 @@ if ($heroDescription === '') {
               <div class="form-row">
                 <div class="form-group">
                   <label for="name">Your name <span aria-hidden="true" class="u-req">*</span></label>
-                  <input type="text" id="name" name="name" placeholder="Your full name" required autocomplete="name">
+                  <input type="text" id="name" name="name" placeholder="Your full name" required maxlength="100" autocomplete="name">
                 </div>
                 <div class="form-group">
                   <label for="company">Company</label>
-                  <input type="text" id="company" name="company" placeholder="Your company" autocomplete="organization">
+                  <input type="text" id="company" name="company" placeholder="Your company" maxlength="120" autocomplete="organization">
                 </div>
               </div>
               <div class="form-row">
                 <div class="form-group">
                   <label for="email">Work email <span aria-hidden="true" class="u-req">*</span></label>
-                  <input type="email" id="email" name="email" placeholder="you@company.com" required
+                  <input type="email" id="email" name="email" placeholder="you@company.com" required maxlength="254"
                     autocomplete="email">
                 </div>
                 <div class="form-group">
                   <label for="phone">Phone (optional)</label>
-                  <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel">
+                  <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" maxlength="30" autocomplete="tel">
                 </div>
               </div>
               <div class="form-group">
@@ -1690,7 +1572,8 @@ if ($heroDescription === '') {
               <div class="form-group">
                 <label for="message">How can we help? <span aria-hidden="true" class="u-req">*</span></label>
                 <textarea id="message" name="message" placeholder="Briefly describe your project, challenge, or idea…"
-                  required></textarea>
+                  required maxlength="4000" aria-describedby="message-help"></textarea>
+                <small id="message-help" class="form-help">Up to 4,000 characters. Please do not include passwords or confidential data.</small>
               </div>
               <button type="submit" class="form-submit" id="submitBtn">
                 <span class="btn-text">Talk to Our Team →</span>
@@ -1757,16 +1640,22 @@ if ($heroDescription === '') {
                   <div>
                     <div class="cd-label">Location</div>
                     <div class="cd-value" itemscope itemtype="https://schema.org/PostalAddress"><?php
-                      // Structured parts when SITE_STREET is configured; otherwise the single
-                      // SITE_ADDRESS display string, so nothing is lost before the parts are set.
-                      if (SITE_STREET !== ''): ?><span itemprop="streetAddress"><?= htmlspecialchars(SITE_STREET) ?></span>, <?php
-                        if (SITE_LOCALITY !== ''): ?><span itemprop="addressLocality"><?= htmlspecialchars(SITE_LOCALITY) ?></span>, <?php endif;
-                        if (SITE_REGION !== ''): ?><span itemprop="addressRegion"><?= htmlspecialchars(SITE_REGION) ?></span><?php endif;
-                        if (SITE_POSTAL_CODE !== ''): ?> <span itemprop="postalCode"><?= htmlspecialchars(SITE_POSTAL_CODE) ?></span><?php endif;
-                        if (SITE_COUNTRY_NAME !== ''): ?>, <span itemprop="addressCountry"><?= htmlspecialchars(SITE_COUNTRY_NAME) ?></span><?php endif;
-                      else: ?><span itemprop="streetAddress"><?= htmlspecialchars(SITE_ADDRESS) ?></span><?php
-                        if (SITE_POSTAL_CODE !== ''): ?> <span itemprop="postalCode"><?= htmlspecialchars(SITE_POSTAL_CODE) ?></span><?php endif;
-                      endif; ?></div>
+                    // Structured parts when SITE_STREET is configured; otherwise the single
+                    // SITE_ADDRESS display string, so nothing is lost before the parts are set.
+                    if (SITE_STREET !== ''): ?><span
+                          itemprop="streetAddress"><?= htmlspecialchars(SITE_STREET) ?></span>, <?php
+                            if (SITE_LOCALITY !== ''): ?><span
+                            itemprop="addressLocality"><?= htmlspecialchars(SITE_LOCALITY) ?></span>, <?php endif;
+                            if (SITE_REGION !== ''): ?><span
+                            itemprop="addressRegion"><?= htmlspecialchars(SITE_REGION) ?></span><?php endif;
+                            if (SITE_POSTAL_CODE !== ''): ?> <span
+                            itemprop="postalCode"><?= htmlspecialchars(SITE_POSTAL_CODE) ?></span><?php endif;
+                            if (SITE_COUNTRY_NAME !== ''): ?>, <span
+                            itemprop="addressCountry"><?= htmlspecialchars(SITE_COUNTRY_NAME) ?></span><?php endif;
+                    else: ?><span itemprop="streetAddress"><?= htmlspecialchars(SITE_ADDRESS) ?></span><?php
+                       if (SITE_POSTAL_CODE !== ''): ?> <span
+                            itemprop="postalCode"><?= htmlspecialchars(SITE_POSTAL_CODE) ?></span><?php endif;
+                    endif; ?></div>
                   </div>
                 </div>
               <?php endif; ?>

@@ -1,14 +1,18 @@
 <?php
 require __DIR__ . '/../../includes/config.php';
 
-$page['title']       = 'BI Dashboards & Data Analytics Services | Dashandots';
-$page['description'] = 'Data analytics, BI dashboard development, business intelligence reporting and data visualization for Indian SMEs and growing businesses.';
+$page['title']       = 'BI Dashboard & Data Analytics Services India';
+$page['description'] = 'BI dashboard development, data analytics and automated business reporting for Indian SMEs and growing businesses.';
 $page['keywords']    = 'data analytics services India, BI dashboard development India, business intelligence reporting, data visualization dashboards, AI analytics solutions';
 $page['canonical']   = SITE_URL . '/services/data-analytics/';
 $page['og_title']    = 'Data Analytics Services & BI Dashboard Development | Dashandots Technology';
 $page['og_desc']     = $page['description'];
 
 $page['active_nav']  = 'services';
+$serviceFaqs = require __DIR__ . '/../../includes/service-faqs.php';
+$faqs = $serviceFaqs['data-analytics'] ?? [];
+$faqSchema = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(static fn(array $faq): array => ['@type' => 'Question', 'name' => $faq['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq['a']]], $faqs)];
+$page['jsonld'][] = '<script type="application/ld+json">' . json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . '</script>';
 
 require_once __DIR__ . '/../../includes/service-schema.php';
 $serviceSchema = service_schema([
@@ -165,6 +169,7 @@ $page['jsonld'][] = breadcrumb_schema_jsonld(breadcrumb_schema([
     </div>
 
   </div>
+<?php include __DIR__ . '/../../includes/render-service-faqs.php'; ?>
 </main>
 
 <?php require __DIR__ . '/../../includes/footer.php'; ?>

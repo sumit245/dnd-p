@@ -1,13 +1,17 @@
 <?php
 require __DIR__ . '/../../includes/config.php';
 
-$page['title']       = 'E-commerce & Portal Development India | Dashandots';
-$page['description'] = 'Custom B2B & B2C e-commerce development: multi-vendor marketplaces, dealer portals and self-service platforms. Built on Laravel, React & WooCommerce.';
+$page['title']       = 'B2B E-commerce & Portal Development India';
+$page['description'] = 'Custom B2B e-commerce, dealer portals and marketplaces in India, with ordering, inventory, payments and ERP integration.';
 $page['canonical']   = SITE_URL . '/services/ecommerce/';
 $page['og_title']    = 'E-commerce & Portal Development | Dashandots Technology';
 $page['og_desc']     = $page['description'];
 $page['keywords']    = 'ecommerce development company India, B2B ordering portal development, dealer portal software India, multi-vendor marketplace development, custom online store development India';
 $page['active_nav']  = 'services';
+$serviceFaqs = require __DIR__ . '/../../includes/service-faqs.php';
+$faqs = $serviceFaqs['ecommerce'] ?? [];
+$faqSchema = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(static fn(array $faq): array => ['@type' => 'Question', 'name' => $faq['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq['a']]], $faqs)];
+$page['jsonld'][] = '<script type="application/ld+json">' . json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . '</script>';
 
 
 require_once __DIR__ . '/../../includes/service-schema.php';
@@ -166,6 +170,7 @@ $page['jsonld'][] = breadcrumb_schema_jsonld(breadcrumb_schema([
     </div>
 
   </div>
+<?php include __DIR__ . '/../../includes/render-service-faqs.php'; ?>
 </main>
 
 <?php require __DIR__ . '/../../includes/footer.php'; ?>

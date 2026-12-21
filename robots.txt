@@ -23,10 +23,6 @@ Disallow: /dashandots/admin/run-blog-migration.php
 Disallow: /dashandots/contact-handler.php
 Disallow: /dashandots/estimate.php
 Disallow: /dashandots/vendor/
-Disallow: /dashandots/test_smtp.php
-Disallow: /dashandots/test_form.php
-Disallow: /dashandots/test_session1.php
-Disallow: /dashandots/test_session2.php
 
 # Explicit agent access rules. Search, user-fetch, training and grounding
 # agents have different purposes; allowing access does not guarantee citation.

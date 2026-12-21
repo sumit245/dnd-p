@@ -386,6 +386,39 @@ The user selected **Indexing and Sitemaps first** as the next reports. Obtain th
 
 ## GEO Optimizer installation and content implementation — 2026-11-15
 
+### Subsequent published-content audit using seo-content-auditor
+
+Scope: fresh direct HTTP retrieval of homepage, ERP service and ERP buyer guide; supplementary cached HMS page reviewed with lower confidence. This is a representative content audit, not a complete new crawl, technical audit or ranking measurement. The supplied seo-content-auditor skill was applied. No website content or design was changed.
+
+Important correction: the fresh homepage, ERP service and ERP guide now contain the previously prepared changes. Earlier statements that those changes were local-only no longer describe the retrieved production content. Cached web results still show older versions and were not used to judge their current deployment state. Other pages' deployment status was not reverified.
+
+Scores are subjective editorial ratings of this sample: 1–3 major gaps, 4–6 useful but materially incomplete, 7–8 clear and useful with evidence gaps, 9–10 comprehensive and substantiated. They are not Google scores or predictors of impressions. Overall sampled content quality: **6/10**.
+
+| Category | Score | Evidence and recommendation |
+|---|---:|---|
+| Content depth | 7/10 | ERP now explains cost drivers, integration prerequisites and migration. Add a real implementation example rather than more generic modules. |
+| E-E-A-T signals | 5/10 | Corporate identity, delivery process and demo links are visible. Case-study outcomes lack project context, attribution and measurement; add approved project evidence and a real accountable reviewer. |
+| Readability and UX | 5/10 | Homepage repeats service/industry/portfolio/case-study themes. Long outcome titles and problem/solution/result paragraphs make the case-study grid hard to scan. Use brief summaries linking to full stories, subject to the user's design approval. |
+| Keyword relevance | 8/10 | ERP headings naturally address India, cost, Tally integration and Excel migration. Retain this targeting; more repetitions are unnecessary. No density target or search-volume claim is justified. |
+| Structure and linking | 7/10 | Revised resource links and guide/service connections are present. Case-study links still mostly lead to demos or service pages rather than the promised detailed stories. |
+| Trust and claim precision | 5/10 | ERP cost/ownership qualifications improved, but broad capability claims and homepage support promises still need alignment with actual contracts. |
+| Distinctive value | 5/10 | Broad service breadth is clear; original project constraints, technical decisions and attributable results are scarce in the sample. |
+
+Priority findings:
+
+1. **Build genuine case-study destinations.** Keep the homepage case-study section as requested. Each story needs client identity or a clear anonymised profile, initial workflow, project scope, delivery period, decisions, screenshots and supported results. Quantitative outcomes need a baseline, period and measurement method; a documented qualitative outcome is acceptable when numbers are unavailable. Do not invent results. No proposed layout has been approved.
+2. **Shorten the homepage summaries.** The current section contains six long summaries immediately after the portfolio. Portfolio should show the product; case studies should explain a specific implementation. Use a short challenge-led title, one-sentence summary and clearly labelled case-study link. Put implementation detail on the destination page. Preserve accessible headings and accurate visible content; card consistency is not the same as JSON-LD correctness.
+3. **Reconcile support promises.** The homepage About block says annual maintenance includes bug fixes/security updates and 24/7 support; the revised FAQ says response terms depend on the agreement. State the actual supported service level consistently, with coverage boundaries where necessary.
+4. **Qualify remaining broad ERP claims.** “Any API-enabled service,” adding capabilities “without re-platforming,” and field-level permissions read as universal capabilities. Describe them as requirements evaluated and scoped per project unless a specific implementation supports the statement.
+5. **Make expertise accountable.** The revised ERP guide has a visible corporate byline, update date and an official Tally reference. Add a genuine author/reviewer profile with relevant delivery experience when available; do not fabricate credentials or add dates without substantive updates.
+6. **Review HMS database copy next.** The cached HMS version contains leadership, accreditation-support, speed and deployment-scale claims requiring evidence. Because this page was not freshly fetched in this follow-up, confirm its current copy before acting. Keep demo access instructions consistent with whether credentials are actually supplied.
+
+Missing topics worth adding only with evidence: a scoped ERP implementation story; a Tally integration example with failure/reconciliation handling; a migration acceptance checklist tied to real records; a support/ownership scope example; HMS module availability distinguished from proposed custom development.
+
+Verification: reviewed fresh rendered text rather than local source for the three primary pages; checked that resource links, revised ERP headings and guide byline/date were present. No current SERP rankings, keyword volumes, Core Web Vitals, engagement metrics or AI citation rates were measured. The historical 76.86/day impression baseline is not a current performance measurement.
+
+Sources: [homepage](https://dashandots.com/), [ERP service](https://dashandots.com/services/erp-development/), [ERP buyer guide](https://dashandots.com/blog/future-of-custom-erp), supplementary [HMS cached page](https://dashandots.com/demo/hms).
+
 ### Follow-up: long-tail keyword research and implementation
 
 Research combines the previously supplied GSC export with live web searches on 2026-11-15. This is qualitative search-intent and competitor research, not Keyword Planner/SEMrush volume research. No monthly volume, keyword difficulty or Google India ranking is inferred from search-result presence. The search tool does not establish a location-controlled Google SERP.

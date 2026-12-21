@@ -69,3 +69,9 @@ Use GTM Preview and verify:
 - Contact form success pushes `contact_form_submit_success`.
 - WhatsApp and phone links push their respective events when configured.
 - Demo links push `demo_click`.
+
+## Hospital demo walkthrough
+
+For `/demo/hms`, keep `demo_click` (with `demo_slug=hms`) separate from actual leads. Add a GTM custom-event trigger for `hms_walkthrough_form_start` and pass the `form_id` data-layer variable to GA4 on relevant events. The existing `contact_form_submit_success` trigger can send `generate_lead`; filter by `form_id=hms_walkthrough` to isolate this form. If querying direct gtag events, use `contact_form_submit_success` with the same filter. Use one route per reported lead; do not add the direct event and GTM's `generate_lead` together as two leads.
+
+After deployment, use Tag Assistant or GA4 DebugView with analytics consent granted. Confirm one demo click, one start on the first typed field, and one lead only after the backend confirms receipt. Confirm that no field values are sent to analytics. Keep only the successful enquiry as a lead KPI; demo clicks and form starts are funnel steps.

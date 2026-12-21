@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/../../includes/config.php';
 $page['title']       = 'Custom Manufacturing ERP Systems & Software | Dashandots';
-$page['description'] = 'Custom manufacturing ERP for Indian SMEs. Plan bills of materials, inventory, job cards, quality checks and Tally integration around your factory workflow.';
+$page['description'] = 'Custom manufacturing ERP for Indian factories. See how NewGen connects drawings, material lists and production for uPVC and aluminium window and door makers.';
 $page['keywords']    = 'erp systems manufacturing, erp software for manufacturers, custom manufacturing software, manufacturing software development, factory erp software India, production planning software';
 $page['canonical']   = SITE_URL . '/services/manufacturing-erp/';
 $page['og_title']    = 'Custom ERP Systems & Software for Manufacturing | ' . SITE_NAME;
@@ -88,15 +88,14 @@ $page['jsonld'][] = '<script type="application/ld+json">' . json_encode($faqSche
       <h1>Custom manufacturing ERP development in India</h1>
       <p class="lead">A manufacturing ERP ties together materials, work orders, stock, buying and quality records. Dashandots builds custom manufacturing ERP software in India, for factories that have outgrown spreadsheets and a packaged tool. We pick the modules to match the way work moves through your plant.</p>
       <div class="hero-actions">
-        <a href="<?= BASE_PATH ?>/#ai-brief" class="btn btn-primary" data-track="cta" data-cta-location="mfg-hero">Scope Your Manufacturing ERP</a>
-        <a href="<?= BASE_PATH ?>/demo/erp" class="btn btn-outline" target="_blank" rel="noopener" data-track="demo" data-demo-slug="erp">See ERP Demo</a>
+        <a href="<?= BASE_PATH ?>/#contact" class="btn btn-primary" data-track="cta" data-cta-location="mfg-hero">Request a Manufacturing ERP Demo</a>
+        <a href="<?= BASE_PATH ?>/demo/newgen-erp" class="btn btn-outline" data-track="proof-card" data-proof-type="manufacturing-erp" data-cta-location="mfg-hero">See the NewGen ERP Project</a>
       </div>
     </div>
 
     <h2>When does a factory need a custom ERP?</h2>
     <p>Look at custom development when your current tools cannot keep up with how material moves, how jobs run, or who signs off. Common triggers: job-work that comes back in part loads, a bill of materials (BOM) that changes often, or work-in-progress (WIP) stock you cannot match between stations.</p>
     <p>First check whether a ready-made package can do the job through settings alone. Go custom when the gaps that remain are worth the build, the data move and the upkeep. Our <a href="<?= BASE_PATH ?>/services/erp-development/">ERP development service</a> covers the wider scope, the cost drivers and how we plan integrations.</p>
-    <p><strong>Illustrative workflow:</strong> a goods receipt adds stock. A work order holds it. A job card records what was made. A quality check marks it passed or sent for rework. Dispatch then cuts finished stock. Walk this path to spot missing records and handovers. It is an example to test against, not a client result.</p>
 
     <div class="svc-feature-grid">
       <div class="svc-feature-card">
@@ -141,15 +140,36 @@ $page['jsonld'][] = '<script type="application/ld+json">' . json_encode($faqSche
       <li>Executive plant dashboard showing daily production vs. plan, scrap %, and dispatch backlog</li>
     </ul>
 
-    <div class="svc-cta-strip">
-      <p class="page-label">ERP interface example</p>
-      <h2>See our custom ERP interface in action.</h2>
-      <p>Use the ERP demo to talk through screen layout and daily workflow. Confirm the manufacturing modules, hardware links and reports separately. This demo is not a factory case study.</p>
-      <div class="cta-actions">
-        <a href="<?= BASE_PATH ?>/demo/erp" class="btn btn-primary" target="_blank" rel="noopener" data-track="demo" data-demo-slug="erp">Explore ERP Demo</a>
-        <a href="<?= BASE_PATH ?>/#contact" class="btn btn-outline" data-track="cta" data-cta-location="mfg-proof">Consult with Our Engineers</a>
+    <section class="svc-cta-strip" aria-labelledby="newgen-project-title">
+      <p class="page-label">Client project: NewGen Windows</p>
+      <h2 id="newgen-project-title">ERP for uPVC and aluminium window and door manufacturers</h2>
+      <p>Dashandots built NewGen ERP with a made-to-order window and door manufacturer. Each job starts with a different opening, configuration and drawing. The team needs the approved revision, material quantities and cutting instructions to agree before fabrication starts.</p>
+      <figure>
+        <img src="<?= htmlspecialchars(asset_url('/assets/img/portfolio/newgen-erp-768.webp'), ENT_QUOTES, 'UTF-8') ?>"
+             width="768" height="480" loading="lazy" decoding="async"
+             alt="NewGen ERP design record showing a window elevation, dimensions and approval stages">
+        <figcaption>NewGen ERP design record: the team can see which revision is with the customer and which is ready for release.</figcaption>
+      </figure>
+      <br>
+      <div class="svc-feature-grid">
+        <div class="svc-feature-card">
+          <h3>1. Configure the job</h3>
+          <p>Enter site measurements and specify the window or door series, panel layout, profile, glass and hardware. Generate a drawing the customer can review before fabrication.</p>
+        </div>
+        <div class="svc-feature-card">
+          <h3>2. Approve the drawing and calculate materials</h3>
+          <p>Share the drawing for approval and record the revision. The configuration drives the bill of quantities: profiles by length, glass by area and fittings by count.</p>
+        </div>
+        <div class="svc-feature-card">
+          <h3>3. Release to production</h3>
+          <p>After sign-off, production can use cutting lists and job cards, reserve materials, and record checks at cutting, assembly, glazing and dispatch.</p>
+        </div>
       </div>
-    </div>
+      <div class="cta-actions">
+        <a href="<?= BASE_PATH ?>/demo/newgen-erp" class="btn btn-primary" data-track="proof-card" data-proof-type="manufacturing-erp" data-cta-location="mfg-proof">Explore NewGen ERP</a>
+        <a href="<?= BASE_PATH ?>/#contact" class="btn btn-outline" data-track="cta" data-cta-location="mfg-proof">Request a Walkthrough for Your Factory</a>
+      </div>
+    </section>
 
     <h2>How to compare custom and packaged manufacturing ERP</h2>
     <p>Judge both options against the same factory workflow, the same data sample and the same list of needs. Features and prices move, so ask for current quotes. A generic per-seat comparison will mislead you.</p>

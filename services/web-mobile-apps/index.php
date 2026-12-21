@@ -4,8 +4,8 @@ require __DIR__ . '/../../includes/config.php';
 // 53 chars. 'Custom' and 'India' both carry query volume; see GSC India
 // 3-month export, 15 Nov 2026, where every commercial query reaching this
 // page sat at position 54-94.
-$page['title']       = 'Custom Web & Mobile App Development India | Dashandots';
-$page['description'] = 'Custom web and mobile app development and outsourcing in India. Flutter, React Native, Laravel and Node.js, with IP ownership agreed up front.';
+$page['title']       = 'Custom Web & Mobile App Development India';
+$page['description'] = 'Custom web and mobile app development in India using Flutter, React Native, Laravel and Node.js, with IP ownership agreed up front.';
 $page['canonical']   = SITE_URL . '/services/web-mobile-apps/';
 $page['og_title']    = 'Custom Web & Mobile App Development | Dashandots Technology';
 $page['og_desc']     = $page['description'];

@@ -8,11 +8,15 @@ require_once __DIR__ . '/../includes/portfolio-media.php';
 $demoFaqs = include __DIR__ . '/../includes/demo-faqs.php';
 $faqs     = $demoFaqs[$portfolio['slug'] ?? ''] ?? [];
 $isMobileApp = ($portfolio['category'] ?? '') === 'mobile';
+$isHms = ($portfolio['slug'] ?? '') === 'hms';
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <?php include __DIR__ . '/../includes/head.php'; ?>
+  <?php if ($isHms): ?>
+    <link rel="stylesheet" href="<?= htmlspecialchars(asset_prefer_min('/assets/css/hms-walkthrough.css'), ENT_QUOTES, 'UTF-8') ?>">
+  <?php endif; ?>
 </head>
 <body>
 
@@ -98,7 +102,7 @@ $isMobileApp = ($portfolio['category'] ?? '') === 'mobile';
       <?php if (!empty($portfolio['demo_url'])): ?>
         <a href="<?= htmlspecialchars($portfolio['demo_url']) ?>"
            target="_blank" rel="noopener noreferrer"
-           class="demo-launch-btn">
+           class="demo-launch-btn"<?php if ($isHms): ?> data-track="demo" data-demo-slug="hms" data-cta-location="hms_demo_hero"<?php endif; ?>>
           <?= $isMobileApp ? 'Get it on Google Play' : 'Launch Live Demo' ?>
           <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
@@ -108,9 +112,16 @@ $isMobileApp = ($portfolio['category'] ?? '') === 'mobile';
         </a>
       <?php endif; ?>
 
+      <?php if ($isHms): ?>
+        <a href="#hms-walkthrough" class="demo-launch-btn hms-walkthrough-link"
+           data-track="cta" data-cta-location="hms_demo_hero">Book a walkthrough for your hospital</a>
+      <?php endif; ?>
+
     </div><!-- /demo-creds-card -->
 
   </section>
+
+  <?php if ($isHms) include __DIR__ . '/../includes/hms-walkthrough.php'; ?>
 
 
   <!-- ══════════════════════════════════════════
@@ -199,6 +210,53 @@ $isMobileApp = ($portfolio['category'] ?? '') === 'mobile';
         </div>
       <?php endif; ?>
 
+      <?php
+      // Give brand-led portfolio pages a category-led search entrance without
+      // changing their product names or sales copy. These are deliberately
+      // short, factual bridges to the relevant service pages; the detailed
+      // case-study copy remains the source of truth for each project.
+      $categoryBridges = [
+          'hrmx' => [
+              'heading' => 'What an HRMS should help a growing workforce manage',
+              'body' => 'An HRMS brings employee records, attendance, leave, payroll and approvals into one workflow. It is most useful when branches, departments or field teams follow different rules and a generic subscription no longer matches the way the organisation operates.',
+              'link' => '/services/industry-systems/',
+              'link_text' => 'Explore custom industry management systems',
+          ],
+          'tms' => [
+              'heading' => 'What a transport management system does',
+              'body' => 'A transport management system connects bookings, operators, routes, vehicles, dispatch and trip status so teams can manage transport work from one place. Use the demo to identify the workflows and integrations a production system would need.',
+              'link' => '/services/industry-systems/',
+              'link_text' => 'Explore custom transport management software',
+          ],
+          'ghumantoo-app' => [
+              'heading' => 'What a bus ticket booking app needs to handle',
+              'body' => 'A bus booking app has to make route search, seat selection, payment and ticket verification clear on a small screen. This demo is a useful starting point for discussing the passenger, operator and trip workflows behind a production mobile application.',
+              'link' => '/services/web-mobile-apps/',
+              'link_text' => 'Explore custom web and mobile app development',
+          ],
+          'newgen-erp' => [
+              'heading' => 'What manufacturing ERP software should connect',
+              'body' => 'Manufacturing ERP software connects product definitions, material planning, purchasing, inventory, production, quality and dispatch. A useful evaluation starts with the hand-offs between teams rather than a list of isolated screens.',
+              'link' => '/services/manufacturing-erp/',
+              'link_text' => 'Explore custom manufacturing ERP development',
+          ],
+          'crm' => [
+              'heading' => 'What custom CRM software should make easier',
+              'body' => 'Custom CRM software should give sales and service teams one reliable view of leads, follow-ups, customer history and next actions. The right scope depends on the process around the CRM, including approvals, integrations and reporting.',
+              'link' => '/services/erp-development/',
+              'link_text' => 'Explore custom ERP and CRM development',
+          ],
+      ];
+      $categoryBridge = $categoryBridges[$portfolio['slug'] ?? ''] ?? null;
+      ?>
+      <?php if ($categoryBridge): ?>
+        <div class="demo-rich-text demo-category-bridge">
+          <h2><?= htmlspecialchars($categoryBridge['heading']) ?></h2>
+          <p><?= htmlspecialchars($categoryBridge['body']) ?></p>
+          <p><a href="<?= BASE_PATH . $categoryBridge['link'] ?>"><?= htmlspecialchars($categoryBridge['link_text']) ?> →</a></p>
+        </div>
+      <?php endif; ?>
+
       <?php if (($portfolio['slug'] ?? '') === 'hms'): ?>
         <div class="demo-rich-text">
           <h2>Hospital management system online demo: what to evaluate</h2>
@@ -263,7 +321,11 @@ $isMobileApp = ($portfolio['category'] ?? '') === 'mobile';
   <div class="demo-cta-banner">
     <h2>See How This Can Work<br>For Your Business</h2>
     <p>Every business is different. Book a free 20-minute walkthrough and we'll map our solution exactly to your workflow.</p>
-    <a href="<?= BASE_PATH ?>/#contact" class="btn">Talk to a Product Expert →</a>
+    <?php if ($isHms): ?>
+      <a href="#hms-walkthrough" class="btn" data-track="cta" data-cta-location="hms_demo_footer">Book a hospital walkthrough →</a>
+    <?php else: ?>
+      <a href="<?= BASE_PATH ?>/#contact" class="btn">Talk to a Product Expert →</a>
+    <?php endif; ?>
     <p class="demo-cta-note">No commitment. Most clients decide after one call.</p>
   </div>
 
@@ -271,6 +333,9 @@ $isMobileApp = ($portfolio['category'] ?? '') === 'mobile';
 
 <?php include __DIR__ . '/../includes/footer.php'; ?>
 <?php include __DIR__ . '/../includes/scripts.php'; ?>
+<?php if ($isHms): ?>
+  <script src="<?= htmlspecialchars(asset_prefer_min('/assets/js/hms-walkthrough.js'), ENT_QUOTES, 'UTF-8') ?>" defer></script>
+<?php endif; ?>
 
 <script>
 function demoCopy(elemId, btn) {

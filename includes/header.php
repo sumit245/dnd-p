@@ -28,7 +28,8 @@
         <?php endif; ?>
         <a href="<?= BASE_PATH ?>/#ai-brief" class="btn btn-primary" data-track="cta" data-cta-location="nav">Scope Your Project</a>
       </div>
-      <button class="hamburger" id="hamburgerBtn" aria-label="Open navigation menu" aria-expanded="false">
+      <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Open navigation menu"
+        aria-controls="mobileMenu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>

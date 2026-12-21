@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const mobileStickyCta = document.querySelector('.mobile-sticky-cta');
-  const mobileStickyBlockers = Array.from(document.querySelectorAll('#home, .trust-bar, .estimate-jump'));
+  const mobileStickyBlockers = Array.from(document.querySelectorAll('#home, .trust-bar'));
   const hasVisibleStickyBlocker = () => mobileStickyBlockers.some(el => {
     const rect = el.getBoundingClientRect();
     return rect.bottom > 90 && rect.top < window.innerHeight - 90;
@@ -158,6 +158,14 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   if (hamburger && mobileMenu) {
+    // Release the dialog and scroll lock when resizing into desktop navigation.
+    window.matchMedia('(max-width: 1100px)').addEventListener('change', (event) => {
+      if (!event.matches && mobileMenu.classList.contains('open')) {
+        closeMobileMenu();
+        const homeLink = document.querySelector('.nav-logo');
+        if (homeLink) homeLink.focus();
+      }
+    });
     hamburger.addEventListener('click', () => {
       if (mobileMenu.classList.contains('open')) {
         closeMobileMenu();
@@ -206,7 +214,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ── FAQ accordion ──
-  document.querySelectorAll('.faq-q').forEach(btn => {
+  document.querySelectorAll('.faq-q').forEach((btn, index) => {
+    const answer = btn.closest('.faq-item').querySelector('.faq-a');
+    if (!answer) return;
+    if (!answer.id) answer.id = 'faq-answer-' + index;
+    btn.setAttribute('aria-controls', answer.id);
     btn.addEventListener('click', () => {
       const item = btn.closest('.faq-item');
       const isOpen = item.classList.contains('open');
@@ -285,6 +297,7 @@ document.addEventListener('DOMContentLoaded', () => {
       status.className = 'form-status';
       status.textContent = '';
 
+      let timeout;
       try {
         const payload = {
           name, email,
@@ -294,14 +307,17 @@ document.addEventListener('DOMContentLoaded', () => {
           message,
           website: (form.website && form.website.value) ? form.website.value.trim() : ''
         };
+        const controller = new AbortController();
+        timeout = setTimeout(() => controller.abort(), 20000);
         const res = await fetch('contact-handler.php', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller.signal
         });
         let data = null;
         try { data = await res.json(); } catch (e) { data = null; }
-        if (data && data.success) {
+        if (res.ok && data && data.success) {
           status.className = 'form-status success';
           status.textContent = '✓ Thank you! Your enquiry has been received. We\'ll respond within 1 business day with next steps.';
           pushEvent('contact_form_submit_success', {
@@ -320,13 +336,16 @@ document.addEventListener('DOMContentLoaded', () => {
         status.className = 'form-status error';
         status.textContent = (err && err.serverMessage)
           ? err.serverMessage
-          : 'Something went wrong. Please try again, or use the direct contact options on this page.';
+          : err.name === 'AbortError'
+            ? 'The request timed out. Your details are still here. Please try again or use the direct contact options.'
+            : 'Something went wrong. Please try again, or use the direct contact options on this page.';
         pushEvent('contact_form_submit_error', {
           error_type: 'server_or_network',
           error_message: err && err.message ? err.message : '',
           page_path: window.location.pathname
         });
       } finally {
+        clearTimeout(timeout);
         btn.classList.remove('loading');
         btn.disabled = false;
       }
@@ -336,11 +355,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── Smooth scroll for anchor links ──
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
-      const target = document.querySelector(a.getAttribute('href'));
+      const target = document.getElementById(a.getAttribute('href').slice(1));
       if (target) {
         e.preventDefault();
         const offset = target.getBoundingClientRect().top + window.scrollY - 80;
-        window.scrollTo({ top: offset, behavior: 'smooth' });
+        window.scrollTo({ top: offset, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
       }
     });
   });
@@ -363,7 +382,12 @@ document.addEventListener('DOMContentLoaded', () => {
     function showPane(n) {
       document.querySelectorAll('.wizard-pane').forEach(p => p.classList.remove('active'));
       const pane = document.getElementById('wizPane' + n);
-      if (pane) { pane.classList.add('active'); pane.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+      if (pane) {
+        pane.classList.add('active');
+        const heading = pane.querySelector('h3');
+        if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+        pane.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+      }
       document.getElementById('wizResultPane').style.display = 'none';
       updateProgress(n);
       currentStep = n;
@@ -378,7 +402,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Step 1: type selection
     document.querySelectorAll('.wiz-type-card').forEach(card => {
-      card.addEventListener('click', () => {
+      card.querySelector('input').addEventListener('change', () => {
         document.querySelectorAll('.wiz-type-card').forEach(c => c.classList.remove('selected'));
         card.classList.add('selected');
         wizardData.type = card.dataset.type;
@@ -402,19 +426,43 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     };
 
-    window.toggleCheck = function(el) {
-      el.classList.toggle('selected');
-      const cb = el.querySelector('input[type="checkbox"]');
-      if (cb) cb.checked = el.classList.contains('selected');
-    };
+    document.querySelectorAll('.wiz-radio-card input').forEach(input => {
+      input.addEventListener('change', () => {
+        if (input.checked) window.selectScale(input.closest('.wiz-radio-card'));
+      });
+    });
+    document.querySelectorAll('.wiz-check-card input').forEach(input => {
+      input.addEventListener('change', () => {
+        input.closest('.wiz-check-card').classList.toggle('selected', input.checked);
+      });
+    });
 
     function getChecked(gridId) {
       const vals = [];
-      document.querySelectorAll('#' + gridId + ' .wiz-check-card.selected input').forEach(i => vals.push(i.value));
+      document.querySelectorAll('#' + gridId + ' input:checked').forEach(i => vals.push(i.value));
       return vals;
     }
 
+    const clearWizardFieldError = (input) => {
+      input.removeAttribute('aria-invalid');
+      const descriptions = (input.getAttribute('aria-describedby') || '').split(/\s+/)
+        .filter(id => id && id !== 'wizError');
+      if (descriptions.length) input.setAttribute('aria-describedby', descriptions.join(' '));
+      else input.removeAttribute('aria-describedby');
+    };
+    ['wizName', 'wizEmail'].forEach(id => {
+      const input = document.getElementById(id);
+      input.addEventListener('input', () => {
+        if (!input.hasAttribute('aria-invalid')) return;
+        clearWizardFieldError(input);
+        const error = document.getElementById('wizError');
+        if (error) { error.hidden = true; error.textContent = ''; }
+      });
+    });
+
+    let briefPending = false;
     window.generateBrief = function() {
+      if (briefPending) return;
       const name = document.getElementById('wizName').value.trim();
       const email = document.getElementById('wizEmail').value.trim();
       const showWizError = (msg) => {
@@ -431,7 +479,20 @@ document.addEventListener('DOMContentLoaded', () => {
         box.hidden = !msg;
       };
       showWizError('');
-      if (!name || !email) { showWizError('Please enter your name and email to generate the brief.'); return; }
+      const nameInput = document.getElementById('wizName');
+      const emailInput = document.getElementById('wizEmail');
+      clearWizardFieldError(nameInput);
+      clearWizardFieldError(emailInput);
+      emailInput.value = email;
+      if (!name || !email || !emailInput.validity.valid) {
+        const invalidInput = !name ? nameInput : emailInput;
+        showWizError(!name ? 'Please enter your name.' : 'Please enter a valid email address, such as you@company.com.');
+        invalidInput.setAttribute('aria-invalid', 'true');
+        invalidInput.setAttribute('aria-describedby',
+          [invalidInput.getAttribute('aria-describedby'), 'wizError'].filter(Boolean).join(' '));
+        invalidInput.focus();
+        return;
+      }
 
       wizardData.features = getChecked('featuresGrid');
       wizardData.integrations = getChecked('integrationsGrid');
@@ -443,17 +504,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const btn = document.querySelector('button[onclick="generateBrief()"]');
       const btnLabel = btn ? btn.textContent : '';
+      briefPending = true;
       if (btn) { btn.classList.add('loading'); btn.disabled = true; btn.textContent = 'Generating your brief…'; }
 
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 30000);
       fetch('estimate.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(wizardData)
+        body: JSON.stringify(wizardData),
+        signal: controller.signal
       })
       .then(async res => {
         let data = null;
         try { data = await res.json(); } catch (e) { data = null; }
-        if (!data) throw new Error('HTTP ' + res.status);
+        if (!res.ok || !data) {
+          const error = new Error('HTTP ' + res.status);
+          if (res.status >= 400 && res.status < 500) {
+            error.userMessage = typeof data?.error === 'string' ? data.error
+              : res.status === 429 ? 'Too many requests. Please wait a moment before trying again.' : '';
+          }
+          throw error;
+        }
         return data;
       })
       .then(data => {
@@ -480,12 +552,18 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.wizard-pane').forEach(p => p.classList.remove('active'));
         document.getElementById('wizResultPane').style.display = 'block';
         updateProgress(6);
-        document.getElementById('wizResultPane').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('wizResultHeading').focus({ preventScroll: true });
+        document.getElementById('wizResultPane').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
       })
       .catch(err => {
         if (btn) { btn.classList.remove('loading'); btn.disabled = false; btn.textContent = btnLabel; }
-        console.error(err);
-        showWizError('Something went wrong generating your brief. Please try again in a moment, or use the contact form below.');
+        showWizError(err.name === 'AbortError'
+          ? 'The brief is taking longer than expected. Please try again, or use the contact form below.'
+          : err.userMessage || 'Something went wrong generating your brief. Please try again in a moment, or use the contact form below.');
+      })
+      .finally(() => {
+        clearTimeout(timeout);
+        briefPending = false;
       });
     };
 
@@ -514,10 +592,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
       f.querySelector('#message').value = wizardData._briefText;
+      f.querySelector('#name').focus({ preventScroll: true });
 
       const contactSection = document.getElementById('contact');
       if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        contactSection.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
         setTimeout(() => {
           f.classList.add('form-highlight');
           setTimeout(() => f.classList.remove('form-highlight'), 2800);
@@ -526,9 +605,12 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     window.resetWizard = function() {
+      ['wizName', 'wizEmail'].forEach(id => clearWizardFieldError(document.getElementById(id)));
+      const error = document.getElementById('wizError');
+      if (error) { error.hidden = true; error.textContent = ''; }
       wizardData.type = ''; wizardData.scale = ''; wizardData.features = []; wizardData.integrations = [];
       wizardData.name = ''; wizardData.email = ''; wizardData.company = ''; wizardData.phone = ''; wizardData.idea = ''; wizardData._briefText = '';
-      document.querySelectorAll('.wiz-type-card').forEach(c => c.classList.remove('selected'));
+      document.querySelectorAll('.wiz-type-card').forEach(c => { c.classList.remove('selected'); c.querySelector('input').checked = false; });
       document.querySelectorAll('.wiz-radio-card').forEach(c => { c.classList.remove('selected'); c.querySelector('input').checked = false; });
       document.querySelectorAll('.wiz-check-card').forEach(c => { c.classList.remove('selected'); c.querySelector('input').checked = false; });
       ['wizName', 'wizEmail', 'wizCompany', 'wizPhone', 'wizIdea'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
@@ -536,7 +618,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('step2Next').disabled = true;
       document.getElementById('wizResultPane').style.display = 'none';
       showPane(1);
-      document.getElementById('ai-brief').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('ai-brief').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
     };
   }
   /* ═══════════════════════════════ END WIZARD ═══════════════════════════════ */

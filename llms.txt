@@ -1,6 +1,6 @@
 # Dashandots Technology
 
-> Dashandots Technology is a custom software development company based in Gurugram, India. We build enterprise-grade ERP, CRM, TMS, HMS, e-commerce and custom web/mobile applications for SMEs and growing businesses in India and internationally.
+> Dashandots Technology is a custom software development company based in Gurugram, India. We build enterprise-grade ERP, CRM, TMS, HMS, e-commerce and custom web and mobile applications for SMEs and growing businesses in India and internationally.
 
 We deliver software from requirements and UX design through development, deployment and post-launch support. Our stack spans PHP/Laravel, Node.js, React, Flutter, MySQL/PostgreSQL, and embedded firmware (ESP32, STM32, FreeRTOS). Modules, integrations, data migration, ownership and ongoing support are defined in each project scope and agreement.
 

@@ -1,6 +1,7 @@
 # Dashandots Website Audit — single source of truth
 
-**Audit date:** 27 Oct 2026 · **Last updated:** 30 Oct 2026 (post-remediation)
+**Audit date:** 27 Oct 2026
+**Last updated:** 30 Oct 2026 (post-remediation)
 **Production URL:** https://dashandots.com
 **Codebase:** `/Applications/XAMPP/xamppfiles/htdocs/dashandots` (branch `main`, HEAD `de7031c`)
 **Method:** live HTTP + HTML verification on production and on `http://localhost/dashandots/`, plus full codebase review of every public template, `includes/`, `.htaccess`, `robots.txt`, `sitemap.php` and the portfolio seed.

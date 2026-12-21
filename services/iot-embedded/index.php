@@ -1,13 +1,17 @@
 <?php
 require __DIR__ . '/../../includes/config.php';
 
-$page['title']       = 'IoT & Embedded Development India | Dashandots';
-$page['description'] = 'Custom IoT platform development, firmware engineering and device-cloud connectivity for industrial, agricultural and consumer IoT products in India.';
+$page['title']       = 'IoT Platform & Embedded Software Development';
+$page['description'] = 'Build IoT platforms, embedded firmware and device-to-cloud systems for industrial, agricultural and consumer products in India.';
 $page['canonical']   = SITE_URL . '/services/iot-embedded/';
 $page['og_title']    = 'IoT & Embedded Software Development | Dashandots Technology';
 $page['og_desc']     = $page['description'];
 $page['keywords']    = 'IoT development company India, embedded software development India, IoT platform development, firmware development services, industrial IoT solutions India';
 $page['active_nav']  = 'services';
+$serviceFaqs = require __DIR__ . '/../../includes/service-faqs.php';
+$faqs = $serviceFaqs['iot-embedded'] ?? [];
+$faqSchema = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(static fn(array $faq): array => ['@type' => 'Question', 'name' => $faq['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq['a']]], $faqs)];
+$page['jsonld'][] = '<script type="application/ld+json">' . json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . '</script>';
 
 
 require_once __DIR__ . '/../../includes/service-schema.php';
@@ -178,6 +182,7 @@ $page['jsonld'][] = breadcrumb_schema_jsonld(breadcrumb_schema([
     </div>
 
   </div>
+<?php include __DIR__ . '/../../includes/render-service-faqs.php'; ?>
 </main>
 
 <?php require __DIR__ . '/../../includes/footer.php'; ?>
