@@ -29,15 +29,18 @@ function cms_import_mode(): bool
     return defined('CMS_IMPORT') && CMS_IMPORT;
 }
 
-/** Own connection: includes/db.php dies on failure, which a static page must not. */
+/** Shares includes/db.php's connection. That file dies on failure, which a static page must not. */
 function cms_pdo(): ?PDO
 {
     static $pdo = false;
+    if (($GLOBALS['site_pdo'] ?? null) instanceof PDO) {
+        return $GLOBALS['site_pdo'];
+    }
     if ($pdo !== false) {
         return $pdo;
     }
     try {
-        $pdo = new PDO(
+        $GLOBALS['site_pdo'] = $pdo = new PDO(
             'mysql:host=' . site_env('DB_HOST', '127.0.0.1') . ';dbname=' . site_env('DB_NAME', 'dashandots_cms') . ';charset=utf8mb4',
             site_env('DB_USER', 'root'),
             site_env('DB_PASS', ''),
