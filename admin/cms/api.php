@@ -41,10 +41,7 @@ try {
             api_reply($result + ['checks' => cms_seo_checks(cms_snapshot(cms_page($id), cms_sections($id)), $id)]);
 
         case 'publish':
-            if ((int) cms_page($id)['draft_version'] !== (int) ($in['version'] ?? 0)) {
-                throw new CmsError('This page was changed in another tab. Reload to get the latest version.');
-            }
-            cms_publish($id, $author);
+            cms_publish($id, $author, (int) ($in['version'] ?? 0));
             api_reply(['ok' => true]);
 
         case 'unpublish':

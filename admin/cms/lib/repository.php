@@ -270,12 +270,20 @@ function cms_save_draft(int $pageId, array $in): array
     });
 }
 
-function cms_publish(int $pageId, string $author): int
+function cms_publish(int $pageId, string $author, ?int $version = null): int
 {
-    return cms_transaction(static function () use ($pageId, $author): int {
+    return cms_transaction(static function () use ($pageId, $author, $version): int {
+        // Locked first, so that two publishes of one page queue up instead of deadlocking.
+        cms_run('SELECT id FROM cms_pages WHERE id = ? FOR UPDATE', [$pageId]);
         $page = cms_page($pageId);
+        if ($version !== null && (int) $page['draft_version'] !== $version) {
+            throw new CmsError('This page was changed in another tab. Reload to get the latest version.');
+        }
         if ($page['deleted_at'] !== null) {
             throw new CmsError('Restore the page from the trash first.');
+        }
+        if ($page['published_revision_id'] !== null && (int) $page['published_version'] === (int) $page['draft_version']) {
+            return (int) $page['published_revision_id']; // nothing new to publish
         }
         $sections = cms_sections($pageId);
         if (!array_filter($sections, static fn(array $s): bool => !$s['is_hidden'])) {

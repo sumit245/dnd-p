@@ -35,9 +35,10 @@
         method: 'POST',
         headers: { 'X-CSRF-Token': page.csrf, ...(form ? {} : { 'Content-Type': 'application/json' }) },
         body: form ? body : JSON.stringify({ page: page.id, ...body }),
+        signal: AbortSignal.timeout(form ? 120000 : 30000), // a stuck request must not block later saves
       });
-    } catch {
-      throw new Error('No connection to the server.');
+    } catch (e) {
+      throw new Error(e.name === 'TimeoutError' ? 'The server did not answer in time. Your changes are still on screen; try again.' : 'No connection to the server.');
     }
     const data = await res.json().catch(() => ({ error: `The server answered with an error (${res.status}).` }));
     if (!res.ok) throw new Error(data.error || 'Something went wrong.');
@@ -158,6 +159,7 @@
   let ready = false;
   let dirty = false;
   let saving = null;
+  let publishing = false;
   let timer;
   let fieldEdits = {}; // seo, title, page_css, schema_json, listing: only what changed
 
@@ -167,7 +169,10 @@
     const changed = page.isLive && (dirty || page.version !== page.publishedVersion);
     b.className = 'badge' + (page.isLive ? (changed ? ' changed' : ' live') : '');
     b.textContent = page.isLive ? (changed ? 'Live, with unpublished changes' : 'Live') : page.isLegacy ? 'Draft; site shows the original page' : 'Draft';
-    $('#publish').disabled = page.isLive && !changed;
+    const p = $('#publish');
+    p.disabled = publishing || (page.isLive && !changed);
+    p.textContent = publishing ? 'Publishing…' : page.isLive && !changed ? 'Published' : 'Publish';
+    p.title = page.isLive && !changed && !publishing ? 'The live page already has every change' : '';
   };
   const touch = () => {
     if (!ready) return;
@@ -607,18 +612,26 @@
     try { await save(); tab.location = 'page-preview.php?id=' + page.id; } catch { tab?.close(); }
   };
   $('#publish').onclick = async () => {
+    if (publishing) return;
+    publishing = true;
+    badge();
     try {
       await save();
       const errors = page.checks.filter((c) => c.level === 'error');
       const first = !page.isLive && page.isLegacy ? 'From now on the site shows this version instead of the original page. You can go back at any time. ' : '';
-      if ((errors.length || first) && !await confirmBox('Publish this page?', first + (errors.length ? 'SEO problems: ' + errors.map((e) => e.text).join(' ') : ''), 'Publish')) return;
+      const hidden = page.type !== 'error' && page.seo.robots.includes('noindex') ? 'This page is set to be hidden from Google and other search engines, and it leaves the sitemap. To show it, choose "Show this page" under SEO, Search engines. ' : '';
+      if ((errors.length || first || hidden) && !await confirmBox('Publish this page?', hidden + first + (errors.length ? 'SEO problems: ' + errors.map((e) => e.text).join(' ') : ''), 'Publish')) return;
       await api('publish', { version: page.version });
       page.isLive = true;
       page.publishedVersion = page.version;
-      badge();
       drawPage();
       toast('Published. The live page is updated.');
-    } catch (e) { toast(e.message, true); }
+    } catch (e) {
+      toast(e.message, true);
+    } finally {
+      publishing = false;
+      badge();
+    }
   };
   window.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); $('#save').click(); } });
   window.addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
