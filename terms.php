@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/includes/config.php';
+cms_try_render('/terms');
 $page['title'] = 'Terms of Service | ' . SITE_NAME;
 $page['description'] = 'Read the terms of service for Dashandots Technology. Understand your rights and obligations when using our custom software development services.';
 $page['canonical'] = SITE_URL . '/terms';
@@ -99,10 +100,7 @@ $page['active_nav'] = '';
       <h2>11. Contact</h2>
       <p>If you have any questions about these Terms, please contact:</p>
       <p><strong>Dashandots Technology</strong><br>
-        <?php if (defined('SITE_EMAIL') && SITE_EMAIL !== ''): ?>Email: <a
-            href="mailto:<?= htmlspecialchars(SITE_EMAIL, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars(SITE_EMAIL) ?></a><br><?php endif; ?>
-        <?php if (defined('SITE_ADDRESS') && SITE_ADDRESS !== ''): ?>Address:
-          <?= htmlspecialchars(SITE_ADDRESS) ?><br><?php endif; ?>
+        <?php cms_block('legal-contact'); ?>
         Website: <a href="https://dashandots.com">dashandots.com</a>
       </p>
     </div>

@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../includes/config.php';
+cms_try_render('/blog/mobile-first-design-b2b');
 $page['title']       = 'Why Mobile-First Design Matters for B2B | Dashandots';
 $page['description'] = 'Plan a mobile-first B2B portal with task-focused screens, accessible controls, clear offline states and a practical field-testing checklist.';
 $page['canonical']   = SITE_URL . '/blog/mobile-first-design-b2b';

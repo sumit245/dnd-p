@@ -1,7 +1,10 @@
 <?php
+$needsRichText = true;
 require_once __DIR__ . '/layout/header.php';
+require_once __DIR__ . '/cms/lib/repository.php';
 
 $message = '';
+$removed = [];
 $isEdit  = isset($_GET['id']) && is_numeric($_GET['id']);
 $id      = $isEdit ? (int)$_GET['id'] : null;
 
@@ -16,6 +19,8 @@ $blog = [
     'keywords'      => '',
     'category'      => '',
     'read_time'     => '',
+    'meta_title'       => '',
+    'meta_description' => '',
 ];
 
 if ($isEdit) {
@@ -40,12 +45,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $blog = [
         'title'         => trim($_POST['title']         ?? ''),
         'slug'          => trim($_POST['slug']          ?? ''),
-        'content'       => $_POST['content']            ?? '',
+        'content'       => cms_clean_post_html((string) ($_POST['content'] ?? ''), $removed),
         'feature_image' => trim($_POST['feature_image'] ?? ''),
         'status'        => in_array($_POST['status'] ?? '', ['draft','published']) ? $_POST['status'] : 'draft',
         'keywords'      => trim($_POST['keywords']      ?? ''),
         'category'      => $finalCat,
         'read_time'     => is_numeric($_POST['read_time'] ?? '') ? max(1,(int)$_POST['read_time']) : null,
+        'meta_title'       => mb_substr(trim($_POST['meta_title'] ?? ''), 0, 255),
+        'meta_description' => mb_substr(trim($_POST['meta_description'] ?? ''), 0, 500),
     ];
 
     try {
@@ -61,6 +68,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $id     = (int)$pdo->lastInsertId();
             $isEdit = true;
             $message = '<div class="alert alert-success">Blog post created successfully.</div>';
+        }
+        if (cms_has_column('blogs', 'meta_title')) {
+            $pdo->prepare('UPDATE blogs SET meta_title = ?, meta_description = ? WHERE id = ?')
+                ->execute([$blog['meta_title'] ?: null, $blog['meta_description'] ?: null, $id]);
+        }
+        if ($removed) {
+            $message .= '<div class="alert alert-error">Removed for safety: ' . htmlspecialchars(implode(', ', $removed)) . '</div>';
         }
     } catch (PDOException $e) {
         $message = '<div class="alert alert-error">Error saving: ' . htmlspecialchars($e->getMessage()) . '</div>';
@@ -330,6 +344,17 @@ $isCustomCat = !empty($blog['category']) && !in_array($blog['category'], $catego
                     SEO & Discovery
                 </div>
                 <div class="sc-body">
+
+                    <div>
+                        <label class="sc-label" for="meta_title">SEO title</label>
+                        <input type="text" id="meta_title" name="meta_title" class="form-control" maxlength="255" style="font-size:13px;padding:7px 10px;"
+                            placeholder="Up to 60 characters. Empty: made from the title" value="<?= htmlspecialchars($blog['meta_title'] ?? '') ?>">
+                    </div>
+                    <div>
+                        <label class="sc-label" for="meta_description">Meta description</label>
+                        <textarea id="meta_description" name="meta_description" class="form-control" rows="3" maxlength="500" style="font-size:13px;padding:7px 10px;"
+                            placeholder="70 to 155 characters. Empty: made from the first lines"><?= htmlspecialchars($blog['meta_description'] ?? '') ?></textarea>
+                    </div>
 
                     <!-- Category -->
                     <div>

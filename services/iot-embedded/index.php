@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../../includes/config.php';
+cms_try_render('/services/iot-embedded/');
 
 $page['title']       = 'IoT Platform & Embedded Software Development';
 $page['description'] = 'Build IoT platforms, embedded firmware and device-to-cloud systems for industrial, agricultural and consumer products in India.';

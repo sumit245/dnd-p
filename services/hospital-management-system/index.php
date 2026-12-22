@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../../includes/config.php';
+cms_try_render('/services/hospital-management-system/');
 
 /**
  * Hospital management software service page.

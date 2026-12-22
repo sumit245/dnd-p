@@ -1,5 +1,6 @@
 <?php
-require __DIR__ . '/includes/config.php';
+require_once __DIR__ . '/includes/config.php';
+cms_route_request();
 $page['title']       = 'Page Not Found | ' . SITE_NAME;
 $page['description'] = 'The page you are looking for could not be found.';
 $page['canonical']   = SITE_URL . '/404';

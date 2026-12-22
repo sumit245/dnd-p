@@ -1,5 +1,6 @@
 <?php include __DIR__ . '/gtm-noscript.php'; ?>
 <?php require_once __DIR__ . '/assets.php'; ?>
+<?php $menus = cms_global('menus', CMS_SHARED_DEFAULTS['menus']); ?>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
 <header>
@@ -13,12 +14,9 @@
         <span>Dashandots</span>
       </a>
       <ul class="nav-links">
-        <li><a href="<?= BASE_PATH ?>/#home" <?= ($page['active_nav'] ?? '') === 'home' ? ' class="active"' : '' ?>>Home</a></li>
-        <li><a href="<?= BASE_PATH ?>/#about" <?= ($page['active_nav'] ?? '') === 'about' ? ' class="active"' : '' ?>>About</a></li>
-        <li><a href="<?= BASE_PATH ?>/#services" <?= ($page['active_nav'] ?? '') === 'services' ? ' class="active"' : '' ?>>Services</a></li>
-        <li><a href="<?= BASE_PATH ?>/portfolio" <?= ($page['active_nav'] ?? '') === 'portfolio' ? ' class="active"' : '' ?>>Portfolio</a></li>
-        <li><a href="<?= BASE_PATH ?>/blog/" <?= ($page['active_nav'] ?? '') === 'blog' ? ' class="active"' : '' ?>>Blog</a>
-        </li>
+        <?php foreach ($menus['header'] as $item): ?>
+        <li><a href="<?= cms_href($item['url']) ?>" <?= ($item['key'] ?? '') !== '' && ($page['active_nav'] ?? '') === $item['key'] ? ' class="active"' : '' ?>><?= htmlspecialchars($item['label']) ?></a></li>
+        <?php endforeach; ?>
       </ul>
       <div class="nav-actions">
         <?php if (defined('SITE_WHATSAPP_URL') && SITE_WHATSAPP_URL !== ''): ?>
@@ -26,7 +24,7 @@
         <?php else: ?>
           <a href="<?= BASE_PATH ?>/portfolio" class="btn btn-outline" data-track="cta" data-cta-location="nav">See Work</a>
         <?php endif; ?>
-        <a href="<?= BASE_PATH ?>/#ai-brief" class="btn btn-primary" data-track="cta" data-cta-location="nav">Scope Your Project</a>
+        <a href="<?= cms_href($menus['cta_url']) ?>" class="btn btn-primary" data-track="cta" data-cta-location="nav"><?= htmlspecialchars($menus['cta_label']) ?></a>
       </div>
       <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Open navigation menu"
         aria-controls="mobileMenu" aria-expanded="false">
@@ -35,12 +33,10 @@
     </div>
   </nav>
   <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true">
-    <a href="<?= BASE_PATH ?>/" class="mobile-link">Home</a>
-    <a href="<?= BASE_PATH ?>/#services" class="mobile-link">Services</a>
-    <a href="<?= BASE_PATH ?>/portfolio" class="mobile-link">Portfolio</a>
-    <a href="<?= BASE_PATH ?>/blog/" class="mobile-link">Blog</a>
-    <a href="<?= BASE_PATH ?>/#about" class="mobile-link">About</a>
-    <a href="<?= BASE_PATH ?>/#ai-brief" class="btn btn-primary" data-track="cta" data-cta-location="mobile-menu">Scope Your Project</a>
+    <?php foreach ($menus['mobile'] as $item): ?>
+    <a href="<?= cms_href($item['url']) ?>" class="mobile-link"><?= htmlspecialchars($item['label']) ?></a>
+    <?php endforeach; ?>
+    <a href="<?= cms_href($menus['cta_url']) ?>" class="btn btn-primary" data-track="cta" data-cta-location="mobile-menu"><?= htmlspecialchars($menus['cta_label']) ?></a>
   </div>
   <div class="mobile-sticky-cta" aria-label="Quick contact options">
     <?php if (defined('SITE_WHATSAPP_URL') && SITE_WHATSAPP_URL !== ''): ?>

@@ -32,7 +32,8 @@ Observed on the 2026-11-15 deploy, not promised by the API docs, so re-check if
 it matters:
 
 - `.env` survived.
-- `storage/` survived (and only holds regenerable `rate_limits/*.json`).
+- `storage/` survived. It holds regenerable `rate_limits/*.json` and, since the
+  visual CMS, the images uploaded in admin (`uploads/`), which exist nowhere else.
 - Untracked **files at the document root** were deleted — including
   `9f2bcc4f25614d048f5b49f3bb15dba9.txt`, a search-console verification file,
   and several stale `*_report.md` audits.
@@ -71,6 +72,48 @@ while the site serves traffic, and re-running one answers
 
 Production reads `DB_NAME` from `.env`, which is not in the repo. Locally it
 defaults to `dashandots_cms`.
+
+### Visual CMS, first release
+
+The site renders its PHP templates until a page is published in admin, so each
+step below can be checked before the next one. Over SSH, in `~/public_html`:
+
+```bash
+mysqldump -u "$DB_USER" -p "$DB_NAME" > ~/backup-before-cms-$(date +%F).sql
+```
+
+1. Push. Nothing visible changes: with no CMS tables, every page falls back to
+   its template.
+2. Create the tables (additive, safe to re-run):
+
+   ```bash
+   mysql -u "$DB_USER" -p "$DB_NAME" < scripts/migrate-cms.sql
+   ```
+
+3. Import the current pages as drafts. `--dry-run` lists them first:
+
+   ```bash
+   php admin/cms/import.php --dry-run
+   php admin/cms/import.php
+   ```
+
+   Re-running skips every page that was edited in admin.
+4. Sign in at `/admin`. If the dashboard warns about the default password, change
+   it under Settings before anything else.
+5. Admin → Pages: open a draft, use Preview, then publish. Start with a legal
+   page and leave the home page for last. "Go back to the original page" in the
+   editor's Page tab undoes a publish.
+6. Upload one image under Admin → Media. An error about the uploads folder means
+   PHP cannot write to `storage/`.
+
+After that, content lives in the database:
+
+- **Editing a PHP template no longer changes a published page.** Edit it in admin.
+- **Uploads are in `storage/uploads/`**, which is git-ignored. Back it up together
+  with the database.
+- Moving an imported page to the trash also takes its old template offline.
+- Internals are blocked over HTTP. Expect 403 from `/admin/cms/import`,
+  `/admin/cms/lib/html` and `/storage/rate_limits/`.
 
 ### Content seeds
 

@@ -15,8 +15,9 @@ csrf_ensure_token();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashandots CMS</title>
-    <!-- TinyMCE CDN: key from .env TINY_MCE_API -->
-    <script src="https://cdn.tiny.cloud/1/<?= htmlspecialchars($_ENV['TINY_MCE_API'] ?? 'no-api-key') ?>/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <?php if (!empty($needsRichText)): ?>
+    <script src="assets/vendor/tinymce/tinymce.min.js?v=<?= filemtime(__DIR__ . '/../assets/vendor/tinymce/tinymce.min.js') ?>"></script>
+    <?php endif; ?>
     <style>
         :root {
             --surface-1: #ffffff;
@@ -186,6 +187,7 @@ csrf_ensure_token();
             gap: 8px;
         }
     </style>
+    <link rel="stylesheet" href="assets/admin.css?v=<?= filemtime(__DIR__ . '/../assets/admin.css') ?>">
 </head>
 <body>
     <aside class="sidebar">
@@ -193,10 +195,15 @@ csrf_ensure_token();
             <h2>Dashandots CMS</h2>
         </div>
         <nav class="sidebar-nav">
-            <a href="index.php" class="<?php echo basename($_SERVER['PHP_SELF']) == 'index.php' ? 'active' : ''; ?>">Dashboard</a>
-            <a href="settings.php" class="<?php echo basename($_SERVER['PHP_SELF']) == 'settings.php' ? 'active' : ''; ?>">Site Settings</a>
-            <a href="portfolios.php" class="<?php echo strpos($_SERVER['PHP_SELF'], 'portfolio') !== false ? 'active' : ''; ?>">Portfolios & Demos</a>
-            <a href="blogs.php" class="<?php echo strpos($_SERVER['PHP_SELF'], 'blog') !== false ? 'active' : ''; ?>">Blogs</a>
+            <?php
+            $screen = basename($_SERVER['PHP_SELF'], '.php');
+            foreach ([
+                'index' => 'Dashboard', 'pages' => 'Pages', 'blogs' => 'Blogs', 'portfolios' => 'Portfolios & Demos', 'media' => 'Media',
+                'menus' => 'Menus & shared text', 'redirects' => 'Redirects', 'settings' => 'Settings',
+            ] as $file => $label):
+                $active = $screen === $file || $screen === rtrim($file, 's') . '-form'; ?>
+            <a href="<?= $file ?>.php"<?= $active ? ' class="active" aria-current="page"' : '' ?>><?= htmlspecialchars($label) ?></a>
+            <?php endforeach; ?>
             <a href="logout.php">Logout</a>
         </nav>
     </aside>

@@ -170,6 +170,8 @@ if ($basePathEnv !== '__unset__') {
 unset($basePathEnv, $siteHost, $siteIsLocal);
 
 require_once __DIR__ . '/seo.php';
+// Visual CMS hooks (functions only; no database query until a page asks).
+require_once __DIR__ . '/../admin/cms/hook.php';
 
 // Default page context: pages override before including head.php
 $page = [

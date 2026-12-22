@@ -3,6 +3,7 @@ require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/portfolio-media.php';
 
+cms_route_request(false); // an article that lives in the CMS, or a moved URL
 $slug = $_GET['slug'] ?? '';
 if (!$slug) {
     site_redirect('/blog/');
@@ -37,6 +38,7 @@ $modifiedIso = date('c', strtotime($blog['updated_at'] ?? $blog['created_at']));
  * headline that already says what the page is.
  *
  * Resolution order, most specific first:
+ *   0. blogs.meta_title, edited in admin
  *   1. includes/blog-seo.php: a code-reviewed override for that slug
  *   2. generated: the brand suffix if it fits in 60 characters, otherwise
  *      the headline trimmed on a word boundary to make room for it
@@ -68,8 +70,8 @@ $blogMetaTitle = static function (string $headline): string {
     return $stem . ' | Dashandots';
 };
 
-$page['title'] = $blogSeo[$slug]['title'] ?? $blogMetaTitle((string)$blog['title']);
-$page['description'] = $blogSeo[$slug]['description'] ?? $excerpt;
+$page['title'] = ($blog['meta_title'] ?? '') ?: ($blogSeo[$slug]['title'] ?? $blogMetaTitle((string)$blog['title']));
+$page['description'] = ($blog['meta_description'] ?? '') ?: ($blogSeo[$slug]['description'] ?? $excerpt);
 $page['canonical'] = $canonicalUrl;
 $page['og_title'] = $blog['title'];
 $page['og_desc'] = $excerpt;
@@ -88,6 +90,8 @@ $page['jsonld'][] = breadcrumb_schema_jsonld(breadcrumb_schema([
     ['name' => 'Blog', 'url' => '/blog/'],
     ['name' => $blog['title'], 'url' => $canonicalUrl],
 ]));
+
+$blogCta = cms_global('blog_cta', CMS_SHARED_DEFAULTS['blog_cta']);
 
 $schemaBlog = [
     'headline' => $blog['title'],
@@ -237,12 +241,12 @@ $schemaBlog = [
 
         <section class="mid-cta" aria-label="Related service links">
             <div>
-                <h3>Turn this idea into a working business system</h3>
-                <p>Explore ERP/CRM implementation, industry systems, demos, or generate a quick project estimate.</p>
+                <h3><?= htmlspecialchars($blogCta['heading']) ?></h3>
+                <p><?= htmlspecialchars($blogCta['text']) ?></p>
             </div>
             <div class="hero-actions">
-                <a href="<?= public_href('/services/erp-development/') ?>" class="btn btn-primary" data-track="cta" data-cta-location="blog-related">ERP/CRM Services</a>
-                <a href="<?= public_href('/#ai-brief') ?>" class="btn btn-outline" data-track="cta" data-cta-location="blog-related">Get Estimate</a>
+                <a href="<?= cms_href($blogCta['url1']) ?>" class="btn btn-primary" data-track="cta" data-cta-location="blog-related"><?= htmlspecialchars($blogCta['button1']) ?></a>
+                <a href="<?= cms_href($blogCta['url2']) ?>" class="btn btn-outline" data-track="cta" data-cta-location="blog-related"><?= htmlspecialchars($blogCta['button2']) ?></a>
             </div>
         </section>
 

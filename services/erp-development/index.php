@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../../includes/config.php';
+cms_try_render('/services/erp-development/');
 // 48 chars. 'Company' is in the query set this page is aimed at; CRM keeps
 // its place in the description and in the H2 below.
 $page['title']       = 'Custom ERP Development Company India | Dashandots';

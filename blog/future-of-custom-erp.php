@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../includes/config.php';
+cms_try_render('/blog/future-of-custom-erp');
 $page['title']       = 'Custom ERP vs Packaged ERP: A Buyer’s Guide | Dashandots';
 $page['description'] = 'Compare custom and packaged ERP for Indian SMEs: workflow fit, implementation costs, Tally integration, migration, ownership and rollout planning.';
 $page['canonical']   = SITE_URL . '/blog/future-of-custom-erp';

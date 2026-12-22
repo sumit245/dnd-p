@@ -149,6 +149,12 @@ RewriteRule ^dnd-p(/|$) - [F,L]
 # CLI maintenance scripts (seed, migrations, smoke tests) are never web-callable
 RewriteRule ^scripts/ - [F,L]
 
+# CMS internals: only the editor's JSON endpoint answers over HTTP
+RewriteRule ^admin/cms/(?!api(?:\.php)?$) - [F,L]
+
+# storage/ holds rate-limit data; only the images made by the media library are public
+RewriteRule ^storage/(?!uploads/\d{4}/\d{2}/[a-z0-9-]+\.(?:webp|jpg|png)$) - [F,L]
+
 # Database row backups written by maintenance scripts; never web-readable
 RewriteRule ^backups/ - [F,L]
 

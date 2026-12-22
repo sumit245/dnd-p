@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../../includes/config.php';
+cms_try_render('/services/industry-systems/');
 
 $page['title']       = 'HMS, PMS & TMS Software Development India';
 $page['description'] = 'Custom hospital, hotel and transport management software in India: HMS, hotel PMS and TMS workflows built around your operation.';

@@ -15,6 +15,7 @@ $portfolio = $stmt->fetch();
 require_once __DIR__ . '/../includes/portfolio-taxonomy.php';
 // Client-only entries (no demo, no write-up) have nothing to show here.
 if (!$portfolio || !portfolio_has_detail($portfolio)) {
+    cms_route_request(false);
     header('Location: ' . BASE_PATH . '/portfolio', true, 302);
     exit;
 }

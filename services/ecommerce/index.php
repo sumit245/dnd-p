@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../../includes/config.php';
+cms_try_render('/services/ecommerce/');
 
 $page['title']       = 'B2B E-commerce & Portal Development India';
 $page['description'] = 'Custom B2B e-commerce, dealer portals and marketplaces in India, with ordering, inventory, payments and ERP integration.';

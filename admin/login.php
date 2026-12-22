@@ -14,6 +14,9 @@ csrf_ensure_token();
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!csrf_verify()) {
         $error = 'Invalid security token. Please refresh and try again.';
+    } elseif (!rate_limit_allow('admin_login', 10, 900)) {
+        http_response_code(429);
+        $error = 'Too many attempts. Wait 15 minutes, then try again.';
     } else {
     $username = $_POST['username'] ?? '';
     $password = $_POST['password'] ?? '';

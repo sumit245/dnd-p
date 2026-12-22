@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/includes/config.php';
+cms_try_render('/privacy-policy');
 $page['title'] = 'Privacy Policy | ' . SITE_NAME;
 $page['description'] = 'Privacy policy for Dashandots Technology. Learn how we collect, use, and protect your personal information.';
 $page['canonical'] = SITE_URL . '/privacy-policy';
@@ -32,8 +33,7 @@ $page['active_nav'] = '';
       <h2>1. Who We Are</h2>
       <p>Dashandots Technology ("Dashandots", "we", "us", "our") is a software development and technology consulting
         company based in India. Our website is <a href="https://dashandots.com">dashandots.com</a>. For privacy-related
-        queries, use the contact form or email us<?php if (defined('SITE_EMAIL') && SITE_EMAIL !== ''): ?> at <a
-            href="mailto:<?= htmlspecialchars(SITE_EMAIL, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars(SITE_EMAIL) ?></a><?php endif; ?>.
+        queries, use the contact form or email us<?php cms_block('legal-email-at'); ?>.
       </p>
 
       <h2>2. Information We Collect</h2>
@@ -86,9 +86,7 @@ $page['active_nav'] = '';
         <li>Request deletion of your data</li>
         <li>Object to or restrict our processing of your data</li>
       </ul>
-      <p>To exercise any of these rights, use the contact form<?php if (defined('SITE_EMAIL') && SITE_EMAIL !== ''): ?>
-          or email us at <a
-            href="mailto:<?= htmlspecialchars(SITE_EMAIL, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars(SITE_EMAIL) ?></a><?php endif; ?>.
+      <p>To exercise any of these rights, use the contact form<?php cms_block('legal-email-or'); ?>.
         We
         will respond within 30 days.</p>
 
@@ -115,10 +113,7 @@ $page['active_nav'] = '';
       <h2>11. Contact</h2>
       <p>For any privacy-related questions or requests, please contact:</p>
       <p><strong>Dashandots Technology</strong><br>
-        <?php if (defined('SITE_EMAIL') && SITE_EMAIL !== ''): ?>Email: <a
-            href="mailto:<?= htmlspecialchars(SITE_EMAIL, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars(SITE_EMAIL) ?></a><br><?php endif; ?>
-        <?php if (defined('SITE_ADDRESS') && SITE_ADDRESS !== ''): ?>Address:
-          <?= htmlspecialchars(SITE_ADDRESS) ?><br><?php endif; ?>
+        <?php cms_block('legal-contact'); ?>
         Website: <a href="https://dashandots.com">dashandots.com</a>
       </p>
     </div>

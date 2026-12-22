@@ -1,0 +1,65 @@
+/* Style choices offered by the visual editor (admin/page-editor.php).
+   Loaded only on pages that use a cms-* class. !important lets a deliberate
+   choice in the editor win over the component's own rule. */
+.cms-section { padding: 80px 0 }
+.cms-left { text-align: left !important }
+.cms-center { text-align: center !important }
+.cms-right { text-align: right !important }
+
+.cms-mt-0 { margin-top: 0 !important }
+.cms-mt-s { margin-top: 16px !important }
+.cms-mt-m { margin-top: 32px !important }
+.cms-mt-l { margin-top: 64px !important }
+.cms-mb-0 { margin-bottom: 0 !important }
+.cms-mb-s { margin-bottom: 16px !important }
+.cms-mb-m { margin-bottom: 32px !important }
+.cms-mb-l { margin-bottom: 64px !important }
+.cms-pad-s { padding: 16px !important }
+.cms-pad-m { padding: 28px !important }
+.cms-pad-l { padding: 48px !important }
+
+.cms-text-default { color: var(--text-1) !important }
+.cms-text-muted { color: var(--text-2) !important }
+.cms-text-accent { color: var(--accent) !important }
+.cms-text-white, .cms-text-white :is(h1, h2, h3, h4, p, li) { color: #fff !important }
+.cms-bg-white { background: var(--surface) !important }
+.cms-bg-soft { background: var(--surface-2) !important }
+.cms-bg-tint { background: var(--accent-light) !important }
+.cms-bg-accent { background: var(--accent) !important }
+.cms-bg-dark { background: var(--text-1) !important }
+
+.cms-size-s { font-size: 14px !important }
+.cms-size-m { font-size: 17px !important }
+.cms-size-l { font-size: 22px !important; line-height: 1.4 !important }
+.cms-size-xl { font-size: clamp(28px, 4vw, 44px) !important; line-height: 1.18 !important }
+
+.cms-round { border-radius: var(--r-lg) !important }
+.cms-w-narrow { max-width: 640px !important }
+.cms-w-full { max-width: none !important; width: 100% !important }
+
+.cms-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin: 8px 0 32px }
+.cms-cols-1 { display: grid !important; grid-template-columns: minmax(0, 1fr) !important }
+.cms-cols-2 { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important }
+.cms-cols-3 { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important }
+.cms-cols-4 { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important }
+.cms-cols-mid { align-items: center }
+
+.cms-img { display: block; max-width: 100%; height: auto; border-radius: var(--r-md) }
+.cms-img.cms-center { margin-inline: auto }
+.cms-text { font-size: 16px; line-height: 1.75; color: var(--text-2); margin-bottom: 18px }
+.cms-list { margin: 0 0 18px 20px; line-height: 1.75; color: var(--text-2) }
+.cms-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 }
+.cms-buttons.cms-center { justify-content: center }
+.cms-divider { border: 0; border-top: 1px solid var(--border-2); margin: 40px 0 }
+
+@media (max-width: 900px) {
+  .cms-cols-3, .cms-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important }
+}
+@media (max-width: 640px) {
+  .cms-section { padding: 56px 0 }
+  .cms-cols, .cms-cols-2, .cms-cols-3, .cms-cols-4 { grid-template-columns: minmax(0, 1fr) !important }
+  .cms-hide-mobile { display: none !important }
+}
+@media (min-width: 641px) {
+  .cms-hide-desktop { display: none !important }
+}

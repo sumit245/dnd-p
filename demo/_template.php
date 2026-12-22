@@ -5,8 +5,12 @@
  * Requires: $portfolio (row from `portfolios` table), $page (set for head.php).
  */
 require_once __DIR__ . '/../includes/portfolio-media.php';
-$demoFaqs = include __DIR__ . '/../includes/demo-faqs.php';
-$faqs     = $demoFaqs[$portfolio['slug'] ?? ''] ?? [];
+// FAQs edited in admin win over the defaults in includes/demo-faqs.php.
+$faqs = json_decode((string) ($portfolio['faqs'] ?? ''), true);
+if (!is_array($faqs)) {
+    $faqs = (include __DIR__ . '/../includes/demo-faqs.php')[$portfolio['slug'] ?? ''] ?? [];
+}
+$demoCta = cms_global('demo_cta', CMS_SHARED_DEFAULTS['demo_cta']);
 $isMobileApp = ($portfolio['category'] ?? '') === 'mobile';
 $isHms = ($portfolio['slug'] ?? '') === 'hms';
 ?>
@@ -210,66 +214,10 @@ $isHms = ($portfolio['slug'] ?? '') === 'hms';
         </div>
       <?php endif; ?>
 
-      <?php
-      // Give brand-led portfolio pages a category-led search entrance without
-      // changing their product names or sales copy. These are deliberately
-      // short, factual bridges to the relevant service pages; the detailed
-      // case-study copy remains the source of truth for each project.
-      $categoryBridges = [
-          'hrmx' => [
-              'heading' => 'What an HRMS should help a growing workforce manage',
-              'body' => 'An HRMS brings employee records, attendance, leave, payroll and approvals into one workflow. It is most useful when branches, departments or field teams follow different rules and a generic subscription no longer matches the way the organisation operates.',
-              'link' => '/services/industry-systems/',
-              'link_text' => 'Explore custom industry management systems',
-          ],
-          'tms' => [
-              'heading' => 'What a transport management system does',
-              'body' => 'A transport management system connects bookings, operators, routes, vehicles, dispatch and trip status so teams can manage transport work from one place. Use the demo to identify the workflows and integrations a production system would need.',
-              'link' => '/services/industry-systems/',
-              'link_text' => 'Explore custom transport management software',
-          ],
-          'ghumantoo-app' => [
-              'heading' => 'What a bus ticket booking app needs to handle',
-              'body' => 'A bus booking app has to make route search, seat selection, payment and ticket verification clear on a small screen. This demo is a useful starting point for discussing the passenger, operator and trip workflows behind a production mobile application.',
-              'link' => '/services/web-mobile-apps/',
-              'link_text' => 'Explore custom web and mobile app development',
-          ],
-          'newgen-erp' => [
-              'heading' => 'What manufacturing ERP software should connect',
-              'body' => 'Manufacturing ERP software connects product definitions, material planning, purchasing, inventory, production, quality and dispatch. A useful evaluation starts with the hand-offs between teams rather than a list of isolated screens.',
-              'link' => '/services/manufacturing-erp/',
-              'link_text' => 'Explore custom manufacturing ERP development',
-          ],
-          'crm' => [
-              'heading' => 'What custom CRM software should make easier',
-              'body' => 'Custom CRM software should give sales and service teams one reliable view of leads, follow-ups, customer history and next actions. The right scope depends on the process around the CRM, including approvals, integrations and reporting.',
-              'link' => '/services/erp-development/',
-              'link_text' => 'Explore custom ERP and CRM development',
-          ],
-      ];
-      $categoryBridge = $categoryBridges[$portfolio['slug'] ?? ''] ?? null;
-      ?>
-      <?php if ($categoryBridge): ?>
-        <div class="demo-rich-text demo-category-bridge">
-          <h2><?= htmlspecialchars($categoryBridge['heading']) ?></h2>
-          <p><?= htmlspecialchars($categoryBridge['body']) ?></p>
-          <p><a href="<?= BASE_PATH . $categoryBridge['link'] ?>"><?= htmlspecialchars($categoryBridge['link_text']) ?> →</a></p>
-        </div>
-      <?php endif; ?>
-
-      <?php if (($portfolio['slug'] ?? '') === 'hms'): ?>
-        <div class="demo-rich-text">
-          <h2>Hospital management system online demo: what to evaluate</h2>
-          <p>Use a fictional patient journey to compare the demo with your hospital's daily work. Note what is available to your demo account and what needs a guided walkthrough.</p>
-          <ol>
-            <li><strong>Registration and appointments:</strong> follow a sample booking and check how staff find the patient record.</li>
-            <li><strong>Clinical handover:</strong> review how a visit connects to records, prescriptions and department tasks available in the demo.</li>
-            <li><strong>Billing and reporting:</strong> trace a sample charge to a bill and identify the reports your administrators would need.</li>
-            <li><strong>Implementation scope:</strong> list missing workflows, integrations, access rules and data migration requirements before requesting a proposal.</li>
-          </ol>
-          <h3>What should you check in an HMS dashboard?</h3>
-          <p>Check whether the dashboard answers your role's daily questions: which appointments need attention, which records are incomplete, and which bills need review. Follow a sample record back to its source and check the reporting period and access permissions. Ask for a walkthrough of any view your demo account cannot access.</p>
-          <p>For a system tailored to your organisation, review our <a href="<?= BASE_PATH ?>/services/hospital-management-system/">hospital management software development services</a>. Confirm the modules and delivery scope separately from what is shown in the demo.</p>
+      <?php $bridgeHtml = $portfolio['bridge_html'] ?? (include __DIR__ . '/../includes/demo-bridges.php')[$portfolio['slug'] ?? ''] ?? ''; ?>
+      <?php if (trim($bridgeHtml) !== ''): ?>
+        <div class="demo-rich-text<?= $isHms ? '' : ' demo-category-bridge' ?>">
+          <?= str_replace('{{base}}', BASE_PATH, $bridgeHtml) ?>
         </div>
       <?php endif; ?>
 
@@ -319,14 +267,14 @@ $isHms = ($portfolio['slug'] ?? '') === 'hms';
        CTA BANNER
   ══════════════════════════════════════════ -->
   <div class="demo-cta-banner">
-    <h2>See How This Can Work<br>For Your Business</h2>
-    <p>Every business is different. Book a free 20-minute walkthrough and we'll map our solution exactly to your workflow.</p>
+    <h2><?= nl2br(htmlspecialchars($demoCta['heading']), false) ?></h2>
+    <p><?= htmlspecialchars($demoCta['text']) ?></p>
     <?php if ($isHms): ?>
-      <a href="#hms-walkthrough" class="btn" data-track="cta" data-cta-location="hms_demo_footer">Book a hospital walkthrough →</a>
+      <a href="#hms-walkthrough" class="btn" data-track="cta" data-cta-location="hms_demo_footer"><?= htmlspecialchars($demoCta['button_hms']) ?></a>
     <?php else: ?>
-      <a href="<?= BASE_PATH ?>/#contact" class="btn">Talk to a Product Expert →</a>
+      <a href="<?= BASE_PATH ?>/#contact" class="btn"><?= htmlspecialchars($demoCta['button']) ?></a>
     <?php endif; ?>
-    <p class="demo-cta-note">No commitment. Most clients decide after one call.</p>
+    <p class="demo-cta-note"><?= htmlspecialchars($demoCta['note']) ?></p>
   </div>
 
 </main>

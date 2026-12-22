@@ -1,8 +1,12 @@
 <?php
+$needsRichText = true;
 require_once __DIR__ . '/layout/header.php';
+require_once __DIR__ . '/cms/lib/repository.php';
 require_once __DIR__ . '/../includes/portfolio-taxonomy.php';
 
 $message = '';
+$removed = [];
+$hasExtras = cms_has_column('portfolios', 'faqs');
 $isEdit = isset($_GET['id']) && is_numeric($_GET['id']);
 $id = $isEdit ? $_GET['id'] : null;
 
@@ -57,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'short_description' => $_POST['short_description'] ?? '',
         'meta_title' => trim($_POST['meta_title'] ?? ''),
         'meta_description' => trim($_POST['meta_description'] ?? ''),
-        'detailed_description' => $_POST['detailed_description'] ?? '',
+        'detailed_description' => cms_clean_post_html((string) ($_POST['detailed_description'] ?? ''), $removed),
         'demo_url' => $_POST['demo_url'] ?? '',
         'username' => $_POST['username'] ?? '',
         'password' => $_POST['password'] ?? '',
@@ -90,6 +94,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $id = $pdo->lastInsertId();
             $isEdit = true;
             $message = '<div class="alert alert-success">Portfolio created successfully.</div>';
+        }
+        if ($hasExtras) {
+            $faqs = [];
+            foreach ((array) ($_POST['faq_q'] ?? []) as $i => $q) {
+                $q = trim((string) $q);
+                $a = trim((string) ($_POST['faq_a'][$i] ?? ''));
+                if ($q !== '' && $a !== '') {
+                    $faqs[] = ['q' => $q, 'a' => $a];
+                }
+            }
+            $portfolio['faqs'] = cms_json($faqs);
+            $portfolio['bridge_html'] = cms_sanitize_html((string) ($_POST['bridge_html'] ?? ''), $removed);
+            $pdo->prepare('UPDATE portfolios SET faqs = ?, bridge_html = ? WHERE id = ?')->execute([$portfolio['faqs'], $portfolio['bridge_html'], $id]);
+        }
+        if ($removed) {
+            $message .= '<div class="alert alert-error">Removed for safety: ' . htmlspecialchars(implode(', ', array_unique($removed))) . '</div>';
         }
     } catch (PDOException $e) {
         $message = '<div class="alert alert-error">Error saving portfolio: ' . htmlspecialchars($e->getMessage()) . '</div>';
@@ -193,6 +213,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <!-- TinyMCE Rich Text Editor -->
             <textarea id="detailed_description" name="detailed_description" class="form-control richtext"><?php echo htmlspecialchars($portfolio['detailed_description']); ?></textarea>
         </div>
+
+        <?php if ($hasExtras):
+            // Not edited yet: show the copy that ships with the site, which is what visitors see.
+            $formFaqs = json_decode((string) ($portfolio['faqs'] ?? ''), true);
+            if (!is_array($formFaqs)) {
+                $formFaqs = (include __DIR__ . '/../includes/demo-faqs.php')[$portfolio['slug']] ?? [];
+            }
+            $formBridge = $portfolio['bridge_html'] ?? (include __DIR__ . '/../includes/demo-bridges.php')[$portfolio['slug']] ?? ''; ?>
+        <div class="form-group">
+            <label for="bridge_html">Extra text under the description</label>
+            <textarea id="bridge_html" name="bridge_html" class="form-control richtext"><?php echo htmlspecialchars(str_replace('{{base}}', BASE_PATH, $formBridge)); ?></textarea>
+        </div>
+        <fieldset class="faq-fields">
+            <legend>Questions and answers</legend>
+            <p class="muted">Shown on the demo page and sent to search engines as FAQ data. Plain text only.</p>
+            <div id="faqRows">
+                <?php foreach (array_merge($formFaqs, [['q' => '', 'a' => '']]) as $faq): ?>
+                <div class="faq-row">
+                    <input class="form-control" name="faq_q[]" value="<?php echo htmlspecialchars($faq['q']); ?>" placeholder="Question" aria-label="Question">
+                    <textarea class="form-control" name="faq_a[]" rows="3" placeholder="Answer" aria-label="Answer"><?php echo htmlspecialchars($faq['a']); ?></textarea>
+                    <button type="button" class="btn btn-quiet-danger" onclick="this.parentNode.remove()">Remove</button>
+                </div>
+                <?php endforeach; ?>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="const r=document.getElementById('faqRows'),t=document.getElementById('faqTemplate').content.cloneNode(true);r.append(t);r.lastElementChild.querySelector('input').focus()">Add question</button>
+            <template id="faqTemplate"><div class="faq-row"><input class="form-control" name="faq_q[]" placeholder="Question" aria-label="Question"><textarea class="form-control" name="faq_a[]" rows="3" placeholder="Answer" aria-label="Answer"></textarea><button type="button" class="btn btn-quiet-danger" onclick="this.parentNode.remove()">Remove</button></div></template>
+        </fieldset>
+        <?php endif; ?>
 
         <hr style="border: 0; border-top: 1px solid var(--border); margin: 30px 0;">
         <h3>Demo & Credentials</h3>

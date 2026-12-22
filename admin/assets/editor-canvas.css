@@ -1,0 +1,14 @@
+/* Loaded only inside the editor canvas, after the site's own CSS. */
+.reveal { opacity: 1 !important; transform: none !important; transition: none !important }
+.faq-a, .faq-item .faq-a { display: block !important }
+a, button { cursor: default !important }
+/* The section wrapper carries the layout class so ".svc-page > h2" still matches; drop the layout's own box. */
+[data-cms-zone] > [data-cms-section] { max-width: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; animation: none !important; min-height: 24px }
+[data-cms-hidden] { opacity: .35; position: relative }
+[data-cms-hidden]::before { content: "Hidden on the site"; position: absolute; z-index: 5; top: 8px; right: 8px; padding: 4px 10px; border-radius: 20px; background: #0f172a; color: #fff; font: 600 12px/1.4 system-ui, sans-serif }
+[data-cms-block] { display: contents }
+span[data-cms-block], span[data-cms-token] { display: inline; background: rgba(14, 165, 233, .12) }
+[data-cms-block] *, .cms-locked * { pointer-events: none !important }
+[data-cms-zone]:empty::after { content: "Drag a block here"; display: block; padding: 48px; text-align: center; color: #64748b; border: 2px dashed #cbd5e1; font: 500 15px system-ui, sans-serif }
+/* Animations would keep the outline moving while you work. */
+*, *::before, *::after { animation-play-state: paused !important }

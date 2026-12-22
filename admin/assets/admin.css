@@ -1,0 +1,59 @@
+/* CMS screens: pages, menus, media, redirects. Base styles are in layout/header.php. */
+.card.flush { padding: 0; overflow-x: auto }
+.table thead { background: var(--surface-2) }
+.table small, .muted { color: var(--text-2); font-size: 13px }
+.table td small { display: block; margin-top: 4px }
+.table .end { text-align: right }
+.table .tick { width: 1%; padding-right: 0 }
+.table .end .flex-actions { justify-content: flex-end; flex-wrap: wrap }
+.empty { text-align: center; padding: 28px; color: var(--text-2) }
+.row-title { font-weight: 600; color: var(--text-1) }
+.status { display: inline-block; padding: 3px 9px; border-radius: 4px; font-size: 12px; font-weight: 600; background: #f1f5f9; color: #475569 }
+.status.live { background: #dcfce7; color: #166534 }
+.status.changed { background: #fef3c7; color: #92400e }
+.status.legacy { background: #e0f2fe; color: #075985 }
+.btn-quiet-danger { background: none; color: #b91c1c; border-color: var(--border) }
+.btn-quiet-danger:hover { background: #fee2e2 }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap }
+.toolbar .form-control { width: 300px; font-size: 14px }
+.tabs-nav { display: flex; gap: 4px }
+.tabs-nav a { padding: 8px 12px; border-radius: 4px; color: var(--text-2); text-decoration: none; font-weight: 500 }
+.tabs-nav a[aria-current] { background: #e2e8f0; color: var(--text-1) }
+.admin-dialog { border: 0; border-radius: 8px; padding: 24px; width: min(460px, 92vw); box-shadow: 0 20px 60px rgba(0, 0, 0, .3) }
+.admin-dialog::backdrop { background: rgba(15, 23, 42, .5) }
+.admin-dialog h2, .card h2 { margin-top: 0; font-size: 20px }
+.admin-dialog .flex-actions { justify-content: flex-end }
+.inline-form { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap }
+.inline-form > div { flex: 1 1 240px }
+.inline-form label { display: block; margin-bottom: 8px; font-weight: 500 }
+.two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px }
+.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px }
+.media-grid .card { padding: 14px; margin: 0; display: grid; gap: 10px; align-content: start }
+.media-grid img { width: 100%; height: 150px; object-fit: contain; background: var(--surface-2); border-radius: 4px }
+.media-grid small { color: var(--text-2); overflow-wrap: anywhere }
+.media-grid form { display: grid; gap: 8px }
+.media-grid .form-control { font-size: 14px }
+.menu-editor { display: grid; grid-template-columns: repeat(auto-fit, minmax(430px, 1fr)); gap: 16px; margin-bottom: 20px; align-items: start }
+.menu-editor fieldset { border: 1px solid var(--border); border-radius: 6px; padding: 12px; margin: 0; min-width: 0 }
+.menu-editor legend { font-weight: 600; padding: 0 6px }
+.menu-editor > .btn { justify-self: start }
+.menu-list { display: grid; gap: 6px; justify-items: start }
+.menu-row { display: flex; gap: 6px; align-items: center; width: 100%; border-radius: 4px }
+.menu-row.head { margin-bottom: 10px }
+.menu-row.over { box-shadow: 0 -2px 0 var(--accent) }
+.menu-row .form-control { font-size: 14px; padding: 7px 9px; min-width: 0 }
+.menu-row .grip { cursor: grab; color: var(--text-2); padding: 0 2px }
+.btn.mini { padding: 6px 9px; white-space: nowrap }
+.btn:disabled { opacity: .4; cursor: default }
+.btn:focus-visible, a:focus-visible, .form-control:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px }
+@media (max-width: 800px) {
+  body { display: block }
+  .sidebar { position: static; width: auto; height: auto }
+  .main-content { margin: 0; padding: 20px }
+  .two-cols { grid-template-columns: 1fr }
+  .menu-editor { grid-template-columns: 1fr }
+}
+.faq-fields { border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin: 0 0 20px }
+.faq-fields legend { font-weight: 500; padding: 0 6px }
+.faq-row { display: grid; gap: 8px; justify-items: start; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--border) }
+.faq-row .form-control { font-size: 14px }

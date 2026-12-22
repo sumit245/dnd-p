@@ -51,9 +51,8 @@ function sitemap_db_lastmod(PDO $pdo, array $queries, string $fallback): string
     return $latest ? max($fallback, min(date('Y-m-d', $latest), date('Y-m-d'))) : $fallback;
 }
 
-// Homepage hero/About copy lives in site_settings; its tiles come from portfolios.
+// The homepage tiles come from portfolios.
 $homeLastmod = sitemap_db_lastmod($pdo, [
-    'SELECT MAX(updated_at) FROM site_settings',
     'SELECT MAX(updated_at) FROM portfolios',
 ], sitemap_file_lastmod('index.php', '2026-04-26'));
 
@@ -82,10 +81,38 @@ $staticPages = [
     ['loc' => SITE_URL . '/terms',                  'changefreq' => 'yearly',  'priority' => '0.3', 'lastmod' => sitemap_file_lastmod('terms.php', '2026-04-26')],
 ];
 
+// ── CMS pages ─────────────────────────────────────────────────────
+// A published CMS page replaces the template entry for its URL. Moved, trashed
+// and noindex pages leave the sitemap; pages made in admin join it.
+$cmsArticles = [];
+foreach (cms_query('SELECT p.path, p.type, p.deleted_at, p.settings_json, p.sitemap_priority, p.published_at, r.snapshot FROM cms_pages p
+    LEFT JOIN cms_revisions r ON r.id = p.published_revision_id ORDER BY p.path') as $row) {
+    if ($row['snapshot'] === null && $row['deleted_at'] === null) {
+        continue; // draft: the template still serves this URL
+    }
+    $legacy = (json_decode((string) $row['settings_json'], true) ?: [])['legacy_path'] ?? $row['path'];
+    $found = array_search(SITE_URL . $legacy, array_column($staticPages, 'loc'), true);
+    $entry = $found === false ? ['changefreq' => 'monthly', 'priority' => $row['sitemap_priority'], 'lastmod' => '2026-04-26'] : $staticPages[$found];
+    if ($found !== false) {
+        array_splice($staticPages, $found, 1);
+    }
+    $live = json_decode((string) $row['snapshot'], true) ?: [];
+    $canonical = (string) ($live['canonical'] ?? '');
+    $listed = $row['deleted_at'] === null && $row['type'] !== 'error' && !str_starts_with((string) ($live['robots'] ?? ''), 'noindex')
+        && ($canonical === '' || $canonical === SITE_URL . $row['path']);
+    if ($row['type'] === 'article') {
+        $cmsArticles[basename($row['path'])] = $listed ? date('Y-m-d', strtotime($row['published_at'])) : null;
+    } elseif ($listed) {
+        $entry['loc'] = SITE_URL . $row['path'];
+        $entry['lastmod'] = min($sitemapToday, max($entry['lastmod'], date('Y-m-d', strtotime($row['published_at']))));
+        array_splice($staticPages, $found === false ? count($staticPages) : $found, 0, [$entry]);
+    }
+}
+
 // ── Static blog articles (blog/{slug}.php) ────────────────────────
 // lastmod comes from the file itself, not a literal: the 2024 dates these
 // carried were years out of step with every other date on the site.
-$staticBlogPages = require __DIR__ . '/includes/static-blog-posts.php';
+$staticBlogPages = cms_static_blog_posts();
 
 // ── Published blog posts from DB ──────────────────────────────────
 $blogPosts = [];
@@ -133,15 +160,15 @@ foreach ($staticBlogPages as $static) {
     if (!empty($dbSlugs[$static['slug']])) {
         continue;
     }
-    $phpFile = __DIR__ . '/blog/' . $static['slug'] . '.php';
-    if (!is_file($phpFile)) {
+    $slug = $static['slug'];
+    if (array_key_exists($slug, $cmsArticles) ? $cmsArticles[$slug] === null : !is_file(__DIR__ . "/blog/$slug.php")) {
         continue;
     }
     $blogPosts[] = [
         'loc'        => SITE_URL . '/blog/' . rawurlencode($static['slug']),
         'changefreq' => 'monthly',
         'priority'   => '0.7',
-        'lastmod'    => sitemap_file_lastmod('blog/' . $static['slug'] . '.php', $sitemapToday),
+        'lastmod'    => min($sitemapToday, $cmsArticles[$slug] ?? sitemap_file_lastmod("blog/$slug.php", $sitemapToday)),
     ];
 }
 

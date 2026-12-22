@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../../includes/config.php';
+cms_try_render('/services/manufacturing-erp/');
 $page['title']       = 'Custom Manufacturing ERP Systems & Software | Dashandots';
 $page['description'] = 'Custom manufacturing ERP for Indian factories. See how NewGen connects drawings, material lists and production for uPVC and aluminium window and door makers.';
 $page['keywords']    = 'erp systems manufacturing, erp software for manufacturers, custom manufacturing software, manufacturing software development, factory erp software India, production planning software';

@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../../includes/config.php';
+cms_try_render('/services/data-analytics/');
 
 $page['title']       = 'BI Dashboard & Data Analytics Services India';
 $page['description'] = 'BI dashboard development, data analytics and automated business reporting for Indian SMEs and growing businesses.';

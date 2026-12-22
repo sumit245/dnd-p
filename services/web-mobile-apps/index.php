@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../../includes/config.php';
+cms_try_render('/services/web-mobile-apps/');
 
 // 53 chars. 'Custom' and 'India' both carry query volume; see GSC India
 // 3-month export, 15 Nov 2026, where every commercial query reaching this

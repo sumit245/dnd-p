@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/includes/config.php';
+cms_try_render('/');
 require __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/portfolio-media.php';
 require_once __DIR__ . '/includes/portfolio-taxonomy.php';
@@ -244,18 +245,7 @@ if ($heroDescription === '') {
                 <p>India-based team. Enquiries get a reply within 48 hours.</p>
               </div>
             </div>
-            <?php if (defined('SITE_FOUNDER_NAME') && SITE_FOUNDER_NAME !== ''): ?>
-              <div class="founder-card">
-                <p class="section-label">Founder-led discovery</p>
-                <h3><?= htmlspecialchars(SITE_FOUNDER_NAME) ?></h3>
-                <p><?= htmlspecialchars(SITE_FOUNDER_TITLE) ?>. High-intent enquiries can start with a founder-led
-                  workflow review before detailed scoping.</p>
-                <?php if (defined('SITE_FOUNDER_LINKEDIN') && SITE_FOUNDER_LINKEDIN !== ''): ?>
-                  <a href="<?= htmlspecialchars(SITE_FOUNDER_LINKEDIN, ENT_QUOTES, 'UTF-8') ?>" target="_blank"
-                    rel="noopener">View LinkedIn profile &rarr;</a>
-                <?php endif; ?>
-              </div>
-            <?php endif; ?>
+            <?php cms_block('founder-card'); ?>
           </div>
           <div class="about-right reveal reveal-delay-1">
             <div class="diff-item">
@@ -676,99 +666,17 @@ if ($heroDescription === '') {
           </div>
           <div class="portfolio-filters" role="group" aria-label="Filter portfolio by industry">
             <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-            <?php foreach (PORTFOLIO_HOME_INDUSTRIES as $homeIndustry): ?>
-              <button type="button" class="filter-btn" data-filter="<?php echo htmlspecialchars($homeIndustry); ?>"
-                aria-pressed="false"><?php echo htmlspecialchars(portfolio_industry_label($homeIndustry)); ?></button>
-            <?php endforeach; ?>
+            <?php cms_block('home-portfolio-filters'); ?>
             <a class="filter-btn filter-btn--link" href="<?php echo htmlspecialchars(portfolio_url()); ?>">More filters
               &rarr;</a>
           </div>
         </div>
-        <?php
-        // One stylesheet rule per tile instead of a style attribute on every card
-        // (SEO audit: "Remove Inline Styles"). The colour is data, so it cannot
-        // live in a static class, but it does not need to be an inline attribute.
-        $tileColors = [];
-        foreach (($portfolios ?? []) as $p) {
-          $slug = (string) ($p['slug'] ?? '');
-          if ($slug === '') {
-            continue;
-          }
-          $tileColors[$slug] = portfolio_tile_color($p);
-        }
-        ?>
-        <?php if ($tileColors !== []): ?>
-          <style>
-            <?php foreach ($tileColors as $slug => $color): ?>
-              .portfolio-card[data-tile="<?= htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') ?>"] {
-                --c:
-                  <?= htmlspecialchars($color, ENT_QUOTES, 'UTF-8') ?>
-              }
-
-            <?php endforeach; ?>
-          </style>
-        <?php endif; ?>
-        <div class="portfolio-grid">
-          <?php if (!empty($portfolios)): ?>
-            <?php foreach ($portfolios as $index => $portfolio): ?>
-              <?php
-              $delayClass = $index > 0 ? 'reveal-delay-' . min($index % 3, 3) : '';
-              $badge = trim((string) ($portfolio['badge'] ?? '')) !== '' ? $portfolio['badge'] : strtoupper($portfolio['slug']);
-              $category = $portfolio['category'] ?? $portfolio['slug'];
-              $cardLink = portfolio_card_link($portfolio);
-              ?>
-              <article class="portfolio-card reveal <?php echo $delayClass; ?>"
-                data-type="<?php echo htmlspecialchars($category); ?>"
-                data-industry="<?php echo htmlspecialchars($portfolio['industry'] ?? ''); ?>"
-                data-tile="<?php echo htmlspecialchars($portfolio['slug'] ?? ''); ?>" <?php echo $index >= PORTFOLIO_HOME_MAX ? ' hidden' : ''; ?>>
-                <div class="port-thumb port-thumb--bare">
-                  <span class="port-type port-type--above"><?php echo htmlspecialchars($badge); ?></span>
-                  <?php if (!empty($portfolio['image_path']) && portfolio_image_meta($portfolio['image_path'])): ?>
-                    <?php
-                    echo portfolio_picture_html(
-                      $portfolio['image_path'],
-                      $portfolio['title'] . ' mockup',
-                      [
-                        'loading' => 'lazy',
-                      ]
-                    );
-                    ?>
-                  <?php else: ?>
-                    <div class="port-initials" aria-hidden="true">
-                      <span><?php echo htmlspecialchars(portfolio_initials($portfolio)); ?></span>
-                      <em><?php echo htmlspecialchars($portfolio['client_name'] ?: $portfolio['title']); ?></em>
-                    </div>
-                  <?php endif; ?>
-                </div>
-                <div class="port-body">
-                  <h3><?php echo htmlspecialchars($portfolio['title']); ?></h3>
-                  <p class="port-cat"><?php echo htmlspecialchars($badge); ?></p>
-                  <p><?php echo htmlspecialchars($portfolio['short_description']); ?></p>
-                  <?php if ($cardLink && !$cardLink['external']): ?>
-                    <a href="<?php echo htmlspecialchars($cardLink['href']); ?>" class="port-demo-link" data-track="demo"
-                      data-demo-slug="<?php echo htmlspecialchars($portfolio['slug']); ?>">
-                      <?php echo htmlspecialchars($cardLink['label']); ?> &rarr;
-                    </a>
-                  <?php elseif ($cardLink): ?>
-                    <a href="<?php echo htmlspecialchars($cardLink['href']); ?>" class="port-demo-link" target="_blank"
-                      rel="noopener noreferrer" data-track="cta" data-cta-location="portfolio-home">
-                      <?php echo htmlspecialchars($cardLink['label']); ?> &rarr;
-                    </a>
-                    <span class="port-access">Private system</span>
-                  <?php endif; ?>
-                </div>
-              </article>
-            <?php endforeach; ?>
-          <?php else: ?>
-            <p class="u-empty-note">New portfolio updates
-              coming soon.</p>
-          <?php endif; ?>
-        </div>
+        <?php cms_block('home-portfolio-grid', ['portfolios' => $portfolios]); ?>
         <div class="portfolio-more reveal">
           <a id="portfolioViewAll" class="btn btn-outline" href="<?php echo htmlspecialchars(portfolio_url()); ?>"
             data-track="cta" data-cta-location="portfolio-home">View all work &rarr;</a>
-          <p class="portfolio-more-note"><?php echo count($portfolios); ?> portfolio entries across
-            <?php echo count(array_unique(array_filter(array_column($portfolios, 'industry')))); ?> industries
+          <p class="portfolio-more-note"><?php cms_token('portfolio_count'); ?> portfolio entries across
+            <?php cms_token('industry_count'); ?> industries
           </p>
         </div>
         <div class="mid-cta reveal">
@@ -1587,97 +1495,7 @@ if ($heroDescription === '') {
           <div class="contact-info reveal reveal-delay-1">
             <h3>Get in touch directly</h3>
             <div class="contact-detail-list">
-              <?php if (defined('SITE_EMAIL') && SITE_EMAIL !== ''): ?>
-                <div class="contact-detail">
-                  <div class="cd-icon" aria-hidden="true"><svg viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg"
-                      fill="none" stroke="#C8293E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="2" y="5" width="18" height="13" rx="2" />
-                      <path d="M2 7 L11 13 L20 7" />
-                    </svg></div>
-                  <div>
-                    <div class="cd-label">Email</div>
-                    <div class="cd-value"><?= site_email_link('Email us', true, 'contact-info') ?></div>
-                  </div>
-                </div>
-              <?php endif; ?>
-              <?php if (defined('SITE_PHONE') && SITE_PHONE !== ''): ?>
-                <div class="contact-detail">
-                  <div class="cd-icon" aria-hidden="true"><svg viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg"
-                      fill="none" stroke="#C8293E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                      <path
-                        d="M6 2 L10 6 L8 9 C9.5 12 12 14.5 15 16 L18 14 L22 18 C20.5 21 17.5 21.5 14 20 C8 17.5 4.5 14 2 8 C.5 4.5 3 2.8 6 2 Z" />
-                    </svg></div>
-                  <div>
-                    <div class="cd-label">Phone</div>
-                    <div class="cd-value"><a
-                        href="tel:<?= htmlspecialchars(preg_replace('/\s+/', '', SITE_PHONE), ENT_QUOTES, 'UTF-8') ?>"
-                        data-track="phone" data-cta-location="contact-info"><?= htmlspecialchars(SITE_PHONE) ?></a></div>
-                  </div>
-                </div>
-              <?php endif; ?>
-              <?php if (defined('SITE_WHATSAPP_URL') && SITE_WHATSAPP_URL !== ''): ?>
-                <div class="contact-detail">
-                  <div class="cd-icon" aria-hidden="true"><svg viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg"
-                      fill="none" stroke="#C8293E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M11 2 A8 8 0 0 1 19 10 A8 8 0 0 1 7 17 L3 18 L4 14 A8 8 0 0 1 11 2 Z" />
-                      <path d="M8 8 C8.5 11 10.5 13 14 14" />
-                    </svg></div>
-                  <div>
-                    <div class="cd-label">WhatsApp</div>
-                    <div class="cd-value"><a href="<?= htmlspecialchars(SITE_WHATSAPP_URL, ENT_QUOTES, 'UTF-8') ?>"
-                        target="_blank" rel="noopener" data-track="whatsapp" data-cta-location="contact-info">Talk to a
-                        software consultant</a></div>
-                  </div>
-                </div>
-              <?php endif; ?>
-              <?php if (defined('SITE_ADDRESS') && SITE_ADDRESS !== ''): ?>
-                <div class="contact-detail">
-                  <div class="cd-icon" aria-hidden="true"><svg viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg"
-                      fill="none" stroke="#C8293E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M11 2 C7.5 2 5 4.7 5 8 C5 12.5 11 20 11 20 C11 20 17 12.5 17 8 C17 4.7 14.5 2 11 2 Z" />
-                      <circle cx="11" cy="8" r="2.5" />
-                    </svg></div>
-                  <div>
-                    <div class="cd-label">Location</div>
-                    <div class="cd-value" itemscope itemtype="https://schema.org/PostalAddress"><?php
-                    // Structured parts when SITE_STREET is configured; otherwise the single
-                    // SITE_ADDRESS display string, so nothing is lost before the parts are set.
-                    if (SITE_STREET !== ''): ?><span
-                          itemprop="streetAddress"><?= htmlspecialchars(SITE_STREET) ?></span>, <?php
-                            if (SITE_LOCALITY !== ''): ?><span
-                            itemprop="addressLocality"><?= htmlspecialchars(SITE_LOCALITY) ?></span>, <?php endif;
-                            if (SITE_REGION !== ''): ?><span
-                            itemprop="addressRegion"><?= htmlspecialchars(SITE_REGION) ?></span><?php endif;
-                            if (SITE_POSTAL_CODE !== ''): ?> <span
-                            itemprop="postalCode"><?= htmlspecialchars(SITE_POSTAL_CODE) ?></span><?php endif;
-                            if (SITE_COUNTRY_NAME !== ''): ?>, <span
-                            itemprop="addressCountry"><?= htmlspecialchars(SITE_COUNTRY_NAME) ?></span><?php endif;
-                    else: ?><span itemprop="streetAddress"><?= htmlspecialchars(SITE_ADDRESS) ?></span><?php
-                       if (SITE_POSTAL_CODE !== ''): ?> <span
-                            itemprop="postalCode"><?= htmlspecialchars(SITE_POSTAL_CODE) ?></span><?php endif;
-                    endif; ?></div>
-                  </div>
-                </div>
-              <?php endif; ?>
-              <?php if (defined('SITE_FOUNDER_NAME') && SITE_FOUNDER_NAME !== ''): ?>
-                <div class="contact-detail founder-detail">
-                  <div class="cd-icon" aria-hidden="true"><svg viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg"
-                      fill="none" stroke="#C8293E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                      <circle cx="11" cy="7" r="4" />
-                      <path d="M3 20 C4.5 15 17.5 15 19 20" />
-                    </svg></div>
-                  <div>
-                    <div class="cd-label">Founder-led discovery</div>
-                    <div class="cd-value">
-                      <?= htmlspecialchars(SITE_FOUNDER_NAME) ?> · <?= htmlspecialchars(SITE_FOUNDER_TITLE) ?>
-                      <?php if (defined('SITE_FOUNDER_LINKEDIN') && SITE_FOUNDER_LINKEDIN !== ''): ?>
-                        <br><a href="<?= htmlspecialchars(SITE_FOUNDER_LINKEDIN, ENT_QUOTES, 'UTF-8') ?>" target="_blank"
-                          rel="noopener">View LinkedIn</a>
-                      <?php endif; ?>
-                    </div>
-                  </div>
-                </div>
-              <?php endif; ?>
+              <?php cms_block('contact-details'); ?>
               <div class="contact-detail">
                 <div class="cd-icon" aria-hidden="true"><svg viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg"
                     fill="none" stroke="#C8293E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
